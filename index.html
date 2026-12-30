@@ -67,7 +67,6 @@
       z-index: 1;
     }
 
-    /* Header */
     header {
       display: flex;
       align-items: center;
@@ -105,9 +104,7 @@
       color: var(--navy);
     }
 
-    .brand h1 span {
-      color: var(--terracotta);
-    }
+    .brand h1 span { color: var(--terracotta); }
 
     .brand small {
       display: block;
@@ -117,11 +114,7 @@
       letter-spacing: 0.02em;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
 
     .icon-btn {
       border: 1px solid var(--border);
@@ -133,15 +126,11 @@
       font-size: 0.85rem;
       cursor: pointer;
       box-shadow: 0 2px 0 var(--border);
-      transition: transform 0.12s ease, background 0.15s ease;
+      transition: transform 0.12s ease;
     }
 
-    .icon-btn:active {
-      transform: translateY(2px);
-      box-shadow: none;
-    }
+    .icon-btn:active { transform: translateY(2px); box-shadow: none; }
 
-    /* Cards */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -152,7 +141,6 @@
 
     .hidden { display: none !important; }
 
-    /* Home / Lobby */
     .hero-title {
       font-family: 'Fraunces', serif;
       font-size: clamp(1.9rem, 4vw, 2.7rem);
@@ -161,9 +149,7 @@
       margin-bottom: 10px;
     }
 
-    .hero-title span {
-      color: var(--terracotta);
-    }
+    .hero-title span { color: var(--terracotta); }
 
     .hero-sub {
       color: var(--muted);
@@ -172,12 +158,7 @@
       margin-bottom: 20px;
     }
 
-    .sample-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
+    .sample-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 
     .grid-2 {
       display: grid;
@@ -185,9 +166,7 @@
       gap: 16px;
     }
 
-    @media (max-width: 680px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
 
     label {
       display: block;
@@ -210,12 +189,9 @@
       font-size: 0.98rem;
       font-weight: 600;
       outline: none;
-      transition: border-color 0.15s;
     }
 
-    input[type="text"]:focus, select:focus {
-      border-color: var(--navy);
-    }
+    input[type="text"]:focus, select:focus { border-color: var(--navy); }
 
     .btn {
       display: inline-flex;
@@ -229,30 +205,15 @@
       font-weight: 800;
       font-size: 0.95rem;
       cursor: pointer;
-      transition: transform 0.12s ease, filter 0.15s ease;
+      transition: transform 0.12s ease;
     }
 
     .btn:active { transform: translateY(2px); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .btn-primary {
-      background: var(--navy);
-      color: #FFFBF4;
-      box-shadow: 0 4px 0 #101635;
-    }
-
-    .btn-accent {
-      background: var(--terracotta);
-      color: #FFFBF4;
-      box-shadow: 0 4px 0 var(--terracotta-dark);
-    }
-
-    .btn-soft {
-      background: var(--wood-light);
-      color: var(--wood-text);
-      box-shadow: 0 3px 0 var(--wood-dark);
-    }
-
+    .btn-primary { background: var(--navy); color: #FFFBF4; box-shadow: 0 4px 0 #101635; }
+    .btn-accent { background: var(--terracotta); color: #FFFBF4; box-shadow: 0 4px 0 var(--terracotta-dark); }
+    .btn-soft { background: var(--wood-light); color: var(--wood-text); box-shadow: 0 3px 0 var(--wood-dark); }
     .btn-block { width: 100%; }
 
     .divider {
@@ -277,15 +238,9 @@
       color: var(--navy);
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
     .dot.offline { background: var(--terracotta); }
 
-    /* Wooden 3D Tiles */
     .tile {
       width: 52px;
       height: 58px;
@@ -301,71 +256,18 @@
       box-shadow: 0 5px 0 var(--wood-dark), 0 8px 14px rgba(42, 30, 16, 0.14);
       user-select: none;
       cursor: pointer;
-      transition: transform 0.12s cubic-bezier(.2,.8,.2,1), box-shadow 0.12s ease, opacity 0.15s ease;
+      transition: transform 0.12s cubic-bezier(.2,.8,.2,1);
     }
 
-    .tile:hover:not(.used):not(.mini) {
-      transform: translateY(-3px);
-    }
-
-    .tile:active:not(.used):not(.mini) {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 var(--wood-dark);
-    }
-
-    .tile.used {
-      opacity: 0.25;
-      cursor: default;
-      box-shadow: 0 2px 0 var(--wood-dark);
-    }
-
-    .tile.slot {
-      background: rgba(234, 212, 166, 0.25);
-      border: 2px dashed var(--wood-dark);
-      box-shadow: none;
-      color: transparent;
-      cursor: default;
-    }
-
-    .tile.filled {
-      background: linear-gradient(160deg, #FBF0D9, var(--wood));
-      border: 1px solid var(--wood-dark);
-      color: var(--wood-text);
-      box-shadow: 0 5px 0 var(--wood-dark);
-      cursor: pointer;
-    }
-
-    .tile.correct {
-      background: linear-gradient(160deg, #C95B49, var(--terracotta));
-      color: #FFFBF4;
-      border-color: var(--terracotta-dark);
-      box-shadow: 0 5px 0 var(--terracotta-dark), 0 10px 22px rgba(184, 74, 57, 0.35);
-      animation: waveWin 0.5s ease both;
-    }
-
-    .tile.wrong {
-      background: #D98A80;
-      color: #FFFBF4;
-      border-color: #A85348;
-      box-shadow: 0 5px 0 #A85348;
-      animation: shake 0.35s ease;
-    }
-
-    .tile.mini {
-      width: 34px;
-      height: 38px;
-      font-size: 1.05rem;
-      border-radius: 8px;
-      box-shadow: 0 3px 0 var(--wood-dark);
-      cursor: default;
-    }
-
-    .tile.mini.terra {
-      background: linear-gradient(160deg, #C95B49, var(--terracotta));
-      color: #FFFBF4;
-      border-color: var(--terracotta-dark);
-      box-shadow: 0 3px 0 var(--terracotta-dark);
-    }
+    .tile:hover:not(.used):not(.mini) { transform: translateY(-3px); }
+    .tile:active:not(.used):not(.mini) { transform: translateY(3px); box-shadow: 0 2px 0 var(--wood-dark); }
+    .tile.used { opacity: 0.25; cursor: default; box-shadow: 0 2px 0 var(--wood-dark); }
+    .tile.slot { background: rgba(234, 212, 166, 0.25); border: 2px dashed var(--wood-dark); box-shadow: none; color: transparent; cursor: default; }
+    .tile.filled { background: linear-gradient(160deg, #FBF0D9, var(--wood)); border: 1px solid var(--wood-dark); color: var(--wood-text); box-shadow: 0 5px 0 var(--wood-dark); cursor: pointer; }
+    .tile.correct { background: linear-gradient(160deg, #C95B49, var(--terracotta)); color: #FFFBF4; border-color: var(--terracotta-dark); box-shadow: 0 5px 0 var(--terracotta-dark); animation: waveWin 0.5s ease both; }
+    .tile.wrong { background: #D98A80; color: #FFFBF4; border-color: #A85348; box-shadow: 0 5px 0 #A85348; animation: shake 0.35s ease; }
+    .tile.mini { width: 34px; height: 38px; font-size: 1.05rem; border-radius: 8px; box-shadow: 0 3px 0 var(--wood-dark); cursor: default; }
+    .tile.mini.terra { background: linear-gradient(160deg, #C95B49, var(--terracotta)); color: #FFFBF4; border-color: var(--terracotta-dark); box-shadow: 0 3px 0 var(--terracotta-dark); }
 
     @keyframes waveWin {
       0% { transform: scale(1) translateY(0); }
@@ -380,241 +282,71 @@
       75% { transform: translateX(6px); }
     }
 
-    @media (max-width: 520px) {
-      .tile { width: 42px; height: 48px; font-size: 1.25rem; }
-    }
+    @media (max-width: 520px) { .tile { width: 42px; height: 48px; font-size: 1.25rem; } }
 
-    /* Waiting Room */
     .room-code-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      background: #F2E8D5;
-      border: 2px dashed var(--wood-dark);
-      border-radius: 16px;
-      padding: 14px 18px;
-      margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      background: #F2E8D5; border: 2px dashed var(--wood-dark); border-radius: 16px; padding: 14px 18px; margin-bottom: 18px;
     }
 
-    .room-code {
-      font-family: 'Fraunces', serif;
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      color: var(--terracotta);
-    }
+    .room-code { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 800; letter-spacing: 0.16em; color: var(--terracotta); }
 
-    .players-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
-    }
+    .players-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-bottom: 18px; }
 
     .player-chip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: #fff;
-      border: 1px solid var(--border);
-      font-weight: 700;
-      font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px solid var(--border); font-weight: 700; font-size: 0.9rem;
     }
 
-    .player-chip.host {
-      border-color: var(--gold);
-      background: #FFF8E8;
+    .player-chip.host { border-color: var(--gold); background: #FFF8E8; }
+
+    .game-layout { display: grid; grid-template-columns: 1fr 260px; gap: 16px; align-items: start; }
+    @media (max-width: 820px) { .game-layout { grid-template-columns: 1fr; } }
+
+    .top-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+
+    .badge { padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; background: var(--navy); color: #FFFBF4; }
+    .badge.cat { background: var(--wood-light); color: var(--wood-text); border: 1px solid var(--wood-dark); }
+
+    .timer-box { display: flex; align-items: center; gap: 8px; font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 800; color: var(--navy); padding: 4px 12px; border-radius: 12px; background: #EFE7D8; }
+    .timer-box.urgent { background: #FCE3DF; color: var(--terracotta); animation: pulse 0.6s infinite alternate; }
+
+    @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+    .progress-track { width: 100%; height: 8px; border-radius: 999px; background: #E8DEC9; overflow: hidden; margin-bottom: 16px; }
+    .progress-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--navy), var(--terracotta)); transition: width 0.2s linear; }
+
+    .race-strip {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      margin-bottom: 14px; font-size: 0.78rem; font-weight: 700; color: var(--muted);
+    }
+    .race-chip {
+      background: #F4ECE0; border: 1px solid var(--border); color: var(--navy);
+      padding: 4px 9px; border-radius: 999px;
     }
 
-    /* Game View */
-    .game-layout {
-      display: grid;
-      grid-template-columns: 1fr 250px;
-      gap: 16px;
-      align-items: start;
-    }
-
-    @media (max-width: 820px) {
-      .game-layout { grid-template-columns: 1fr; }
-    }
-
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .badge {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      background: var(--navy);
-      color: #FFFBF4;
-    }
-
-    .badge.cat {
-      background: var(--wood-light);
-      color: var(--wood-text);
-      border: 1px solid var(--wood-dark);
-    }
-
-    .timer-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'Fraunces', serif;
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--navy);
-      padding: 4px 12px;
-      border-radius: 12px;
-      background: #EFE7D8;
-    }
-
-    .timer-box.urgent {
-      background: #FCE3DF;
-      color: var(--terracotta);
-      animation: pulse 0.6s infinite alternate;
-    }
-
-    @keyframes pulse {
-      from { transform: scale(1); }
-      to { transform: scale(1.06); }
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: #E8DEC9;
-      overflow: hidden;
-      margin-bottom: 18px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--navy), var(--terracotta));
-      transition: width 0.25s linear;
-    }
-
-    .hint-box {
-      text-align: center;
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 18px;
-      min-height: 22px;
-      font-weight: 600;
-    }
-
-    .tiles-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 9px;
-      min-height: 62px;
-      margin-bottom: 18px;
-    }
-
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 8px;
-    }
+    .hint-box { text-align: center; font-size: 0.92rem; color: var(--muted); margin-bottom: 16px; min-height: 22px; font-weight: 600; }
+    .tiles-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; min-height: 62px; margin-bottom: 18px; }
+    .controls-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
 
     .feedback-banner {
-      margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 0.95rem;
-      min-height: 46px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      margin-top: 14px; padding: 12px 16px; border-radius: 14px; text-align: center;
+      font-weight: 700; font-size: 0.95rem; min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 8px;
     }
+    .feedback-banner.win { background: #E5F4EC; color: var(--green); border: 1px solid #B5DFC8; }
+    .feedback-banner.fail { background: #FCE6E2; color: var(--terracotta-dark); border: 1px solid #EAB5AC; }
 
-    .feedback-banner.win {
-      background: #E5F4EC;
-      color: var(--green);
-      border: 1px solid #B5DFC8;
-    }
+    .lb-title { font-family: 'Fraunces', serif; font-size: 1.08rem; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+    .lb-list { display: flex; flex-direction: column; gap: 8px; }
+    .lb-item { display: flex; align-items: center; justify-content: space-between; padding: 9px 11px; border-radius: 12px; background: #fff; border: 1px solid var(--border); font-size: 0.86rem; font-weight: 700; }
+    .lb-item.me { border-color: var(--navy); background: #F0F3FB; }
+    .lb-score { color: var(--terracotta); font-weight: 800; }
 
-    .feedback-banner.fail {
-      background: #FCE6E2;
-      color: var(--terracotta-dark);
-      border: 1px solid #EAB5AC;
-    }
-
-    /* Leaderboard */
-    .lb-title {
-      font-family: 'Fraunces', serif;
-      font-size: 1.08rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .lb-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .lb-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 11px;
-      border-radius: 12px;
-      background: #fff;
-      border: 1px solid var(--border);
-      font-size: 0.86rem;
-      font-weight: 700;
-    }
-
-    .lb-item.me {
-      border-color: var(--navy);
-      background: #F0F3FB;
-    }
-
-    .lb-score {
-      color: var(--terracotta);
-      font-weight: 800;
-    }
-
-    /* Floating Celebration Text */
     .float-pop {
-      position: fixed;
-      left: 50%;
-      top: 42%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 1000;
-      font-family: 'Fraunces', serif;
-      font-weight: 800;
-      font-size: 2.2rem;
-      color: var(--terracotta);
-      text-shadow: 0 3px 0 #FFFBF4, 0 8px 20px rgba(27, 36, 82, 0.25);
-      animation: floatUp 1.3s cubic-bezier(.16,.84,.3,1) forwards;
-      text-align: center;
-      white-space: nowrap;
+      position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); pointer-events: none; z-index: 1000;
+      font-family: 'Fraunces', serif; font-weight: 800; font-size: 2.1rem; color: var(--terracotta);
+      text-shadow: 0 3px 0 #FFFBF4, 0 8px 20px rgba(27, 36, 82, 0.25); animation: floatUp 1.3s cubic-bezier(.16,.84,.3,1) forwards;
+      text-align: center; white-space: nowrap;
     }
 
     @keyframes floatUp {
@@ -623,49 +355,14 @@
       100% { opacity: 0; transform: translate(-50%, -175%) scale(1); }
     }
 
-    /* Podium */
-    .podium {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      align-items: end;
-      margin: 22px 0;
-    }
-
-    .podium-step {
-      border-radius: 16px;
-      padding: 16px 10px;
-      text-align: center;
-      background: #EFE7D8;
-      border: 1px solid var(--wood-dark);
-    }
-
-    .podium-step.first {
-      background: linear-gradient(180deg, #FFF3D1, #EED08B);
-      padding-top: 28px;
-      border-color: var(--gold);
-    }
-
-    .podium-rank {
-      font-family: 'Fraunces', serif;
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--navy);
-    }
+    .podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: end; margin: 22px 0; }
+    .podium-step { border-radius: 16px; padding: 16px 10px; text-align: center; background: #EFE7D8; border: 1px solid var(--wood-dark); }
+    .podium-step.first { background: linear-gradient(180deg, #FFF3D1, #EED08B); padding-top: 28px; border-color: var(--gold); }
+    .podium-rank { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 800; color: var(--navy); }
 
     .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--navy);
-      color: #FFFBF4;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      z-index: 1200;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--navy);
+      color: #FFFBF4; padding: 10px 18px; border-radius: 999px; font-size: 0.86rem; font-weight: 700; z-index: 1200;
     }
   </style>
 </head>
@@ -678,40 +375,27 @@
         <div class="brand-tile">R</div>
         <div>
           <h1>Letras <span>Embaralhadas</span></h1>
-          <small>Multiplayer até 10 jogadores • Temporizador individual</small>
+          <small>Corrida multiplayer até 10 jogadores • Sync rápido</small>
         </div>
       </div>
       <div class="header-actions">
         <span id="conn-status" class="status-pill"><span class="dot"></span>Conectando...</span>
-        <button id="mute-btn" class="icon-btn" title="Alternar som">🔊 Som</button>
+        <button id="mute-btn" class="icon-btn">🔊 Som</button>
       </div>
     </header>
 
-    <!-- TELA 1: INÍCIO / LOBBY -->
     <section id="view-home" class="card">
-      <h2 class="hero-title">As mesmas letras.<br><span>Quem descobre primeiro?</span></h2>
+      <h2 class="hero-title">As mesmas letras.<br><span>Quem acerta primeiro leva mais!</span></h2>
       <p class="hero-sub">
-        Organize as peças de madeira, desvende palavras e anagramas antes que o seu temporizador zere e dispute o pódio com até 10 amigos em tempo real.
+        1º lugar da rodada ganha bônus máximo, 2º ganha menos, 3º ainda menos — e a rodada avança automaticamente para todos sem travar.
       </p>
 
       <div class="sample-row" aria-hidden="true">
-        <div class="tile mini">P</div>
-        <div class="tile mini">A</div>
-        <div class="tile mini">S</div>
-        <div class="tile mini">T</div>
-        <div class="tile mini">O</div>
-        <div class="tile mini">R</div>
-        <div class="tile mini">E</div>
-        <div class="tile mini">S</div>
+        <div class="tile mini">P</div><div class="tile mini">A</div><div class="tile mini">S</div><div class="tile mini">T</div>
+        <div class="tile mini">O</div><div class="tile mini">R</div><div class="tile mini">E</div><div class="tile mini">S</div>
         <span style="align-self:center;font-weight:800;color:var(--terracotta);margin:0 4px;">⇄</span>
-        <div class="tile mini terra">R</div>
-        <div class="tile mini terra">E</div>
-        <div class="tile mini terra">S</div>
-        <div class="tile mini terra">P</div>
-        <div class="tile mini terra">O</div>
-        <div class="tile mini terra">S</div>
-        <div class="tile mini terra">T</div>
-        <div class="tile mini terra">A</div>
+        <div class="tile mini terra">R</div><div class="tile mini terra">E</div><div class="tile mini terra">S</div><div class="tile mini terra">P</div>
+        <div class="tile mini terra">O</div><div class="tile mini terra">S</div><div class="tile mini terra">T</div><div class="tile mini terra">A</div>
       </div>
 
       <div style="margin-bottom:18px;">
@@ -733,7 +417,7 @@
               </select>
             </div>
             <div>
-              <label for="opt-timer">Tempo / jogador</label>
+              <label for="opt-timer">Tempo / rodada</label>
               <select id="opt-timer">
                 <option value="15">15 seg</option>
                 <option value="30" selected>30 seg</option>
@@ -773,7 +457,6 @@
       </div>
     </section>
 
-    <!-- TELA 2: SALA DE ESPERA -->
     <section id="view-lobby" class="card hidden">
       <div class="room-code-box">
         <div>
@@ -801,7 +484,6 @@
       </p>
     </section>
 
-    <!-- TELA 3: PARTIDA -->
     <section id="view-game" class="hidden">
       <div class="game-layout">
         <div class="card">
@@ -813,14 +495,13 @@
             <div id="timer-box" class="timer-box">⏱ <span id="timer-val">30</span>s</div>
           </div>
 
-          <div class="progress-track">
-            <div id="progress-fill" class="progress-fill"></div>
-          </div>
+          <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
 
+          <div id="race-strip" class="race-strip"></div>
           <div id="hint-text" class="hint-box"></div>
 
-          <div id="answer-slots" class="tiles-row" aria-label="Sua resposta"></div>
-          <div id="letter-pool" class="tiles-row" aria-label="Letras embaralhadas"></div>
+          <div id="answer-slots" class="tiles-row"></div>
+          <div id="letter-pool" class="tiles-row"></div>
 
           <div class="controls-row">
             <button id="btn-shuffle" class="btn btn-soft">🔀 Embaralhar</button>
@@ -846,11 +527,10 @@
       </div>
     </section>
 
-    <!-- TELA 4: PÓDIO FINAL -->
     <section id="view-podium" class="card hidden">
       <div style="text-align:center;">
         <h2 class="hero-title" style="margin-bottom:4px;">Fim de <span>Partida!</span></h2>
-        <p style="color:var(--muted);font-weight:600;">Confira quem dominou as letras embaralhadas</p>
+        <p style="color:var(--muted);font-weight:600;">Ranking final da corrida</p>
       </div>
 
       <div id="podium-grid" class="podium"></div>
@@ -870,12 +550,9 @@
     import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot,
-      collection, serverTimestamp
+      collection, serverTimestamp, runTransaction
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // =========================================================================
-    // CONFIGURAÇÃO DO FIREBASE — PROJETO: letras-embaralhadas
-    // =========================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyCdluuSgyQCSUeLpwmM_RvDlyeDPwJvI3I",
       authDomain: "letras-embaralhadas.firebaseapp.com",
@@ -886,234 +563,63 @@
       measurementId: "G-DSNTXTW6QP"
     };
 
-    let app, auth, db;
-    let currentUser = null;
-    let firebaseReady = false;
-
-    // =========================================================================
-    // BANCO DE PALAVRAS E CATEGORIAS
-    // =========================================================================
     const WORD_BANK = [
-      // Anagramas Curiosos
       { word: "RESPOSTA", category: "Anagramas", hint: "Tem as mesmas letras de PASTORES" },
       { word: "PASTORES", category: "Anagramas", hint: "Tem as mesmas letras de RESPOSTA" },
-      { word: "AMOR", category: "Anagramas", hint: "Invertendo ou reorganizando vira ROMA" },
-      { word: "ESCOLA", category: "Anagramas", hint: "Anagrama de COLASE / lugar de estudo" },
-      { word: "ALEGRIA", category: "Anagramas", hint: "Anagrama de GALERIA / felicidade" },
-      { word: "CADEIRA", category: "Anagramas", hint: "Anagrama de ARCAIDE / móvel" },
-      { word: "MERCADO", category: "Anagramas", hint: "Anagrama de CREMADO / onde se compra" },
+      { word: "AMOR", category: "Anagramas", hint: "Reorganizando vira ROMA" },
+      { word: "ESCOLA", category: "Anagramas", hint: "Lugar de estudo" },
+      { word: "ALEGRIA", category: "Anagramas", hint: "Felicidade em alta" },
+      { word: "CADEIRA", category: "Anagramas", hint: "Móvel para sentar" },
+      { word: "MERCADO", category: "Anagramas", hint: "Onde se compra mantimentos" },
       { word: "CORAGEM", category: "Anagramas", hint: "Enfrentar o medo com firmeza" },
-
-      // Brasil & Geografia
       { word: "MARANHAO", category: "Brasil", hint: "Estado dos Lençóis e do bumba meu boi" },
       { word: "AMAZONAS", category: "Brasil", hint: "Maior rio e maior floresta tropical" },
-      { word: "PANTANAL", category: "Brasil", hint: "Maior área úmida continental do planeta" },
+      { word: "PANTANAL", category: "Brasil", hint: "Maior área úmida continental" },
       { word: "BRASILIA", category: "Brasil", hint: "Capital federal do Brasil" },
-      { word: "CATARATAS", category: "Brasil", hint: "Quedas d'água famosas em Foz do Iguaçu" },
-      { word: "SAVANA", category: "Brasil", hint: "Vegetação típica parecida com o cerrado" },
+      { word: "CATARATAS", category: "Brasil", hint: "Quedas d'água em Foz do Iguaçu" },
       { word: "CERRADO", category: "Brasil", hint: "Segundo maior bioma brasileiro" },
-
-      // Cotidiano
-      { word: "DESPERTADOR", category: "Cotidiano", hint: "Toca logo cedo para acordar" },
-      { word: "MOCHILA", category: "Cotidiano", hint: "Usada nas costas para levar livros" },
-      { word: "CHAVEIRO", category: "Cotidiano", hint: "Mantém todas as chaves juntas" },
-      { word: "GUARDACHUVA", category: "Cotidiano", hint: "Protege nos dias de temporal" },
-      { word: "ESPELHO", category: "Cotidiano", hint: "Reflete a sua imagem" },
-      { word: "VENTILADOR", category: "Cotidiano", hint: "Alivia o calor girando hélices" },
-      { word: "CALENDARIO", category: "Cotidiano", hint: "Organiza dias, semanas e meses" },
-
-      // Animais
-      { word: "CAPIVARA", category: "Animais", hint: "Maior roedor do mundo, muito simpático" },
-      { word: "TUCANO", category: "Animais", hint: "Ave brasileira de bico grande e colorido" },
-      { word: "GOLFINHO", category: "Animais", hint: "Mamífero aquático muito inteligente" },
-      { word: "BORBOLETA", category: "Animais", hint: "Passa por metamorfose e tem asas coloridas" },
-      { word: "CANGURU", category: "Animais", hint: "Salta longe e carrega o filhote na bolsa" },
-      { word: "CORUJA", category: "Animais", hint: "Ave noturna símbolo da sabedoria" },
-      { word: "FLAMINGO", category: "Animais", hint: "Ave rosada de pernas compridas" },
-
-      // Comidas & Bebidas
-      { word: "BRIGADEIRO", category: "Comidas", hint: "Doce clássico de festa brasileira" },
-      { word: "COXINHA", category: "Comidas", hint: "Salgado em forma de gota com frango" },
-      { word: "FEIJOADA", category: "Comidas", hint: "Prato tradicional de sábado no Brasil" },
-      { word: "TAPIOCA", category: "Comidas", hint: "Feita com goma de mandioca na frigideira" },
+      { word: "DESPERTADOR", category: "Cotidiano", hint: "Toca cedo para acordar" },
+      { word: "MOCHILA", category: "Cotidiano", hint: "Usada nas costas" },
+      { word: "CHAVEIRO", category: "Cotidiano", hint: "Reúne todas as chaves" },
+      { word: "GUARDACHUVA", category: "Cotidiano", hint: "Protege nos temporais" },
+      { word: "ESPELHO", category: "Cotidiano", hint: "Reflete sua imagem" },
+      { word: "VENTILADOR", category: "Cotidiano", hint: "Alivia o calor" },
+      { word: "CALENDARIO", category: "Cotidiano", hint: "Organiza dias e meses" },
+      { word: "CAPIVARA", category: "Animais", hint: "Maior roedor do mundo" },
+      { word: "TUCANO", category: "Animais", hint: "Ave de bico grande e colorido" },
+      { word: "GOLFINHO", category: "Animais", hint: "Mamífero aquático ágil" },
+      { word: "BORBOLETA", category: "Animais", hint: "Passa por metamorfose" },
+      { word: "CANGURU", category: "Animais", hint: "Salta longe com bolsa" },
+      { word: "CORUJA", category: "Animais", hint: "Ave noturna" },
+      { word: "BRIGADEIRO", category: "Comidas", hint: "Doce clássico de festa" },
+      { word: "COXINHA", category: "Comidas", hint: "Salgado em forma de gota" },
+      { word: "FEIJOADA", category: "Comidas", hint: "Prato tradicional de sábado" },
+      { word: "TAPIOCA", category: "Comidas", hint: "Goma de mandioca na frigideira" },
       { word: "CHOCOLATE", category: "Comidas", hint: "Feito a partir do cacau" },
-      { word: "GUARANA", category: "Comidas", hint: "Fruta amazônica e refrigerante brasileiro" },
-      { word: "LASANHA", category: "Comidas", hint: "Massa em camadas assada no forno" },
-
-      // Ciência & Tech
-      { word: "ALGORITMO", category: "Ciência & Tech", hint: "Sequência de passos para resolver um problema" },
-      { word: "INTERNET", category: "Ciência & Tech", hint: "Rede mundial que conecta computadores" },
-      { word: "GRAVIDADE", category: "Ciência & Tech", hint: "Força que nos mantém presos ao chão" },
-      { word: "TELESCOPIO", category: "Ciência & Tech", hint: "Instrumento para observar estrelas e planetas" },
-      { word: "BATERIA", category: "Ciência & Tech", hint: "Armazena energia no celular e no carro" },
-      { word: "SATELITE", category: "Ciência & Tech", hint: "Orbita a Terra enviando sinais e imagens" },
-      { word: "ROBOTICA", category: "Ciência & Tech", hint: "Área que cria máquinas programáveis" },
-
-      // Cultura Pop & Jogos
-      { word: "TABULEIRO", category: "Cultura Pop", hint: "Base de jogos clássicos como xadrez" },
-      { word: "CONTROLE", category: "Cultura Pop", hint: "Usado para jogar videogame" },
+      { word: "GUARANA", category: "Comidas", hint: "Fruta amazônica" },
+      { word: "ALGORITMO", category: "Ciência & Tech", hint: "Sequência lógica de passos" },
+      { word: "INTERNET", category: "Ciência & Tech", hint: "Rede mundial de dados" },
+      { word: "GRAVIDADE", category: "Ciência & Tech", hint: "Força de atração" },
+      { word: "TELESCOPIO", category: "Ciência & Tech", hint: "Observa estrelas e planetas" },
+      { word: "SATELITE", category: "Ciência & Tech", hint: "Orbita a Terra" },
+      { word: "ROBOTICA", category: "Ciência & Tech", hint: "Máquinas programáveis" },
+      { word: "TABULEIRO", category: "Cultura Pop", hint: "Base de jogos clássicos" },
+      { word: "CONTROLE", category: "Cultura Pop", hint: "Comando de videogame" },
       { word: "CINEMA", category: "Cultura Pop", hint: "Tela grande com pipoca" },
-      { word: "AVENTURA", category: "Cultura Pop", hint: "Gênero de filmes e jogos de exploração" },
-      { word: "CAMPEONATO", category: "Cultura Pop", hint: "Disputa pelo troféu final" },
-      { word: "SUPERHEROI", category: "Cultura Pop", hint: "Personagem com poderes que salva o dia" },
-      { word: "TRILHA", category: "Cultura Pop", hint: "A música tema de um filme ou jogo" }
+      { word: "CAMPEONATO", category: "Cultura Pop", hint: "Disputa pelo troféu" },
+      { word: "AVENTURA", category: "Cultura Pop", hint: "Exploração e ação" }
     ];
 
-    // =========================================================================
-    // ÁUDIO (WEB AUDIO API)
-    // =========================================================================
-    let audioCtx = null;
-    let muted = false;
+    const RANK_BONUS = [120, 85, 55, 35, 25, 20, 15, 12, 10, 8];
 
-    function getAudioCtx() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      return audioCtx;
-    }
+    let app, auth, db, firebaseReady = false;
+    let audioCtx = null, muted = false;
+    let canvas = document.getElementById('confetti-canvas'), cctx = canvas.getContext('2d'), particles = [], animRunning = false;
 
-    function playTone(freq, duration = 0.12, type = 'triangle', gainVal = 0.12, delay = 0) {
-      if (muted) return;
-      try {
-        const ctx = getAudioCtx();
-        const t0 = ctx.currentTime + delay;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, t0);
-        gain.gain.setValueAtTime(0.001, t0);
-        gain.gain.linearRampToValueAtTime(gainVal, t0 + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.001, t0 + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(t0);
-        osc.stop(t0 + duration + 0.02);
-      } catch (e) {}
-    }
+    const $ = (id) => document.getElementById(id);
 
-    const SFX = {
-      click: () => playTone(460, 0.07, 'sine', 0.08),
-      remove: () => playTone(290, 0.08, 'sine', 0.07),
-      shuffle: () => {
-        playTone(320, 0.06, 'triangle', 0.06, 0);
-        playTone(440, 0.06, 'triangle', 0.06, 0.05);
-        playTone(540, 0.06, 'triangle', 0.06, 0.10);
-      },
-      tick: () => playTone(880, 0.04, 'square', 0.03),
-      wrong: () => {
-        playTone(210, 0.16, 'sawtooth', 0.09, 0);
-        playTone(165, 0.24, 'sawtooth', 0.09, 0.12);
-      },
-      win: (streak = 1) => {
-        const boost = Math.min(streak - 1, 5) * 35;
-        playTone(523.25 + boost, 0.16, 'triangle', 0.14, 0.00);
-        playTone(659.25 + boost, 0.16, 'triangle', 0.14, 0.09);
-        playTone(783.99 + boost, 0.18, 'triangle', 0.15, 0.18);
-        playTone(1046.50 + boost, 0.42, 'sine', 0.16, 0.28);
-        // pop festivo
-        playTone(1320, 0.08, 'sine', 0.07, 0.36);
-        playTone(1568, 0.10, 'sine', 0.06, 0.42);
-      },
-      podium: () => {
-        [523, 659, 784, 659, 1046].forEach((n, i) =>
-          playTone(n, i === 4 ? 0.55 : 0.16, 'triangle', 0.15, i * 0.14)
-        );
-      }
-    };
-
-    // =========================================================================
-    // CONFETES E EFEITOS VISUAIS DE ACERTO
-    // =========================================================================
-    const canvas = document.getElementById('confetti-canvas');
-    const cctx = canvas.getContext('2d');
-    let particles = [];
-    let animRunning = false;
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    function launchConfetti(count = 65) {
-      const colors = ['#B84A39', '#D99B26', '#1B2452', '#2F7D57', '#EAD4A6', '#F48C78'];
-      const cx = window.innerWidth / 2;
-      const cy = window.innerHeight * 0.48;
-      for (let i = 0; i < count; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = 4 + Math.random() * 9;
-        particles.push({
-          x: cx + (Math.random() - 0.5) * 140,
-          y: cy + (Math.random() - 0.5) * 40,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 6,
-          size: 6 + Math.random() * 7,
-          color: colors[i % colors.length],
-          rot: Math.random() * 360,
-          vrot: (Math.random() - 0.5) * 14,
-          life: 1,
-          shape: Math.random() > 0.35 ? 'rect' : 'circle'
-        });
-      }
-      if (!animRunning) {
-        animRunning = true;
-        requestAnimationFrame(stepConfetti);
-      }
-    }
-
-    function stepConfetti() {
-      cctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles = particles.filter(p => p.life > 0.02);
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.24;
-        p.vx *= 0.99;
-        p.rot += p.vrot;
-        p.life -= 0.014;
-        cctx.save();
-        cctx.globalAlpha = Math.max(0, p.life);
-        cctx.translate(p.x, p.y);
-        cctx.rotate(p.rot * Math.PI / 180);
-        cctx.fillStyle = p.color;
-        if (p.shape === 'rect') {
-          cctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
-        } else {
-          cctx.beginPath();
-          cctx.arc(0, 0, p.size / 2.2, 0, Math.PI * 2);
-          cctx.fill();
-        }
-        cctx.restore();
-      }
-      if (particles.length > 0) {
-        requestAnimationFrame(stepConfetti);
-      } else {
-        animRunning = false;
-        cctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
-    }
-
-    function spawnFloatText(text) {
-      const el = document.createElement('div');
-      el.className = 'float-pop';
-      el.textContent = text;
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 1350);
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('hidden'), 2600);
-    }
-
-    // =========================================================================
-    // ESTADO DO JOGO
-    // =========================================================================
     let state = {
-      mode: 'online', // 'online' | 'solo'
+      mode: 'online',
       roomCode: null,
       isHost: false,
       playerId: 'local_' + Math.random().toString(36).slice(2, 8),
@@ -1123,12 +629,16 @@
       category: 'Todas',
       words: [],
       roundIndex: 0,
+      roundStartedAtMs: Date.now(),
+      roundSolvers: [],
       scrambled: [],
       selectedIndices: [],
       usedHint: false,
       roundLocked: false,
+      advanceTriggered: false,
       timeLeft: 30,
       timerHandle: null,
+      advanceHandle: null,
       streak: 0,
       soloScore: 0,
       roomData: null,
@@ -1137,17 +647,91 @@
       players: []
     };
 
-    const $ = (id) => document.getElementById(id);
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function playTone(freq, duration = 0.12, type = 'triangle', gainVal = 0.12, delay = 0) {
+      if (muted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const t0 = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+        gain.gain.setValueAtTime(0.001, t0);
+        gain.gain.linearRampToValueAtTime(gainVal, t0 + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t0);
+        osc.stop(t0 + duration + 0.02);
+      } catch (e) {}
+    }
+
+    const SFX = {
+      click: () => playTone(460, 0.07, 'sine', 0.08),
+      remove: () => playTone(290, 0.08, 'sine', 0.07),
+      shuffle: () => { playTone(320, 0.06, 'triangle', 0.06, 0); playTone(540, 0.06, 'triangle', 0.06, 0.08); },
+      tick: () => playTone(880, 0.04, 'square', 0.03),
+      wrong: () => { playTone(210, 0.16, 'sawtooth', 0.09, 0); playTone(165, 0.24, 'sawtooth', 0.09, 0.12); },
+      win: (streak = 1) => {
+        const b = Math.min(streak - 1, 5) * 35;
+        playTone(523.25 + b, 0.16, 'triangle', 0.14, 0);
+        playTone(659.25 + b, 0.16, 'triangle', 0.14, 0.09);
+        playTone(783.99 + b, 0.18, 'triangle', 0.15, 0.18);
+        playTone(1046.5 + b, 0.42, 'sine', 0.16, 0.28);
+      },
+      podium: () => [523, 659, 784, 659, 1046].forEach((n, i) => playTone(n, i === 4 ? 0.55 : 0.16, 'triangle', 0.15, i * 0.14))
+    };
+
+    function launchConfetti(count = 75) {
+      const colors = ['#B84A39', '#D99B26', '#1B2452', '#2F7D57', '#EAD4A6'];
+      const cx = window.innerWidth / 2, cy = window.innerHeight * 0.48;
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2, s = 4 + Math.random() * 9;
+        particles.push({ x: cx + (Math.random() - 0.5) * 140, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 6, size: 6 + Math.random() * 7, color: colors[i % colors.length], rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 14, life: 1 });
+      }
+      if (!animRunning) { animRunning = true; requestAnimationFrame(stepConfetti); }
+    }
+
+    function stepConfetti() {
+      cctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.life > 0.02);
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.24; p.rot += p.vrot; p.life -= 0.015;
+        cctx.save(); cctx.globalAlpha = Math.max(0, p.life); cctx.translate(p.x, p.y); cctx.rotate(p.rot * Math.PI / 180);
+        cctx.fillStyle = p.color; cctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65); cctx.restore();
+      }
+      if (particles.length) requestAnimationFrame(stepConfetti);
+      else { animRunning = false; cctx.clearRect(0, 0, canvas.width, canvas.height); }
+    }
+
+    function spawnFloatText(text) {
+      const el = document.createElement('div');
+      el.className = 'float-pop'; el.textContent = text;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1350);
+    }
+
+    function showToast(msg) {
+      const el = $('toast'); el.textContent = msg; el.classList.remove('hidden');
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
 
     function showView(name) {
-      ['view-home', 'view-lobby', 'view-game', 'view-podium'].forEach(v =>
-        $(v).classList.toggle('hidden', v !== name)
-      );
+      ['view-home', 'view-lobby', 'view-game', 'view-podium'].forEach(v => $(v).classList.toggle('hidden', v !== name));
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
 
     function scrambleWord(word) {
       const arr = word.split('');
-      for (let attempt = 0; attempt < 12; attempt++) {
+      for (let t = 0; t < 12; t++) {
         for (let i = arr.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [arr[i], arr[j]] = [arr[j], arr[i]];
@@ -1158,27 +742,21 @@
     }
 
     function pickWords(count, category) {
-      const pool = category === 'Todas'
-        ? [...WORD_BANK]
-        : WORD_BANK.filter(w => w.category === category);
-      const source = pool.length >= count ? pool : [...pool, ...WORD_BANK.filter(w => w.category !== category)];
-      for (let i = source.length - 1; i > 0; i--) {
+      const pool = category === 'Todas' ? [...WORD_BANK] : WORD_BANK.filter(w => w.category === category);
+      const src = pool.length >= count ? pool : [...pool, ...WORD_BANK.filter(w => w.category !== category)];
+      for (let i = src.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [source[i], source[j]] = [source[j], source[i]];
+        [src[i], src[j]] = [src[j], src[i]];
       }
-      return source.slice(0, count);
+      return src.slice(0, count);
     }
 
     function generateRoomCode() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
-      let code = '';
-      for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
-      return code;
+      return Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
     }
 
-    // =========================================================================
-    // INICIALIZAÇÃO DO FIREBASE
-    // =========================================================================
+    // Firebase init
     try {
       app = initializeApp(firebaseConfig);
       auth = getAuth(app);
@@ -1186,37 +764,23 @@
       signInAnonymously(auth).catch(() => {});
       onAuthStateChanged(auth, (user) => {
         if (user) {
-          currentUser = user;
           state.playerId = user.uid;
           firebaseReady = true;
-          $('conn-status').innerHTML = '<span class="dot"></span>Online (Firebase)';
+          $('conn-status').innerHTML = '<span class="dot"></span>Online (Sync Rápido)';
         }
       });
-      setTimeout(() => {
-        if (!firebaseReady) {
-          $('conn-status').innerHTML = '<span class="dot offline"></span>Verifique Regras/Auth';
-        }
-      }, 4500);
-    } catch (err) {
+    } catch {
       $('conn-status').innerHTML = '<span class="dot offline"></span>Modo Local';
     }
 
-    // =========================================================================
-    // AÇÕES DO LOBBY E MULTIPLAYER
-    // =========================================================================
     function getPlayerName() {
-      const v = $('player-name').value.trim();
-      return v || 'Jogador' + Math.floor(10 + Math.random() * 89);
+      return $('player-name').value.trim() || 'Jogador' + Math.floor(10 + Math.random() * 89);
     }
 
     async function createOnlineRoom() {
-      if (!firebaseReady) {
-        showToast('Aguarde a conexão com o Firebase ou use Modo Solo.');
-        return;
-      }
+      if (!firebaseReady) { showToast('Conectando ao Firebase...'); return; }
       state.playerName = getPlayerName();
-      state.mode = 'online';
-      state.isHost = true;
+      state.mode = 'online'; state.isHost = true;
       state.rounds = Number($('opt-rounds').value);
       state.timerSeconds = Number($('opt-timer').value);
       state.category = $('opt-category').value;
@@ -1224,73 +788,40 @@
       state.roomCode = code;
       const words = pickWords(state.rounds, state.category);
 
-      try {
-        await setDoc(doc(db, 'rooms', code), {
-          hostId: state.playerId,
-          status: 'waiting',
-          rounds: state.rounds,
-          timerSeconds: state.timerSeconds,
-          category: state.category,
-          roundIndex: 0,
-          words,
-          createdAt: serverTimestamp()
-        });
-        await setDoc(doc(db, 'rooms', code, 'players', state.playerId), {
-          name: state.playerName,
-          score: 0,
-          streak: 0,
-          isHost: true,
-          joinedAt: serverTimestamp()
-        });
-        subscribeRoom(code);
-        showView('view-lobby');
-      } catch (e) {
-        showToast('Erro ao criar sala: verifique as regras do Firestore.');
-        console.error(e);
-      }
+      await setDoc(doc(db, 'rooms', code), {
+        hostId: state.playerId, status: 'waiting', rounds: state.rounds,
+        timerSeconds: state.timerSeconds, category: state.category,
+        roundIndex: 0, roundStartedAtMs: Date.now(), roundSolvers: [],
+        words, createdAt: serverTimestamp()
+      });
+      await setDoc(doc(db, 'rooms', code, 'players', state.playerId), {
+        name: state.playerName, score: 0, streak: 0, isHost: true, joinedAt: serverTimestamp()
+      });
+      subscribeRoom(code);
+      showView('view-lobby');
     }
 
     async function joinOnlineRoom() {
-      if (!firebaseReady) {
-        showToast('Aguarde a conexão com o Firebase.');
-        return;
-      }
+      if (!firebaseReady) { showToast('Conectando ao Firebase...'); return; }
       const code = $('room-code-input').value.trim().toUpperCase();
-      if (code.length !== 4) {
-        showToast('Digite um código de 4 letras.');
-        return;
-      }
-      try {
-        const roomRef = doc(db, 'rooms', code);
-        const snap = await getDoc(roomRef);
-        if (!snap.exists()) {
-          showToast('Sala não encontrada.');
-          return;
-        }
-        const data = snap.data();
-        state.playerName = getPlayerName();
-        state.mode = 'online';
-        state.roomCode = code;
-        state.isHost = data.hostId === state.playerId;
+      if (code.length !== 4) { showToast('Digite um código de 4 letras.'); return; }
+      const snap = await getDoc(doc(db, 'rooms', code));
+      if (!snap.exists()) { showToast('Sala não encontrada.'); return; }
+      const data = snap.data();
+      state.playerName = getPlayerName();
+      state.mode = 'online'; state.roomCode = code;
+      state.isHost = data.hostId === state.playerId;
 
-        await setDoc(doc(db, 'rooms', code, 'players', state.playerId), {
-          name: state.playerName,
-          score: 0,
-          streak: 0,
-          isHost: state.isHost,
-          joinedAt: serverTimestamp()
-        });
-        subscribeRoom(code);
-        showView(data.status === 'playing' ? 'view-game' : 'view-lobby');
-      } catch (e) {
-        showToast('Erro ao entrar na sala.');
-        console.error(e);
-      }
+      await setDoc(doc(db, 'rooms', code, 'players', state.playerId), {
+        name: state.playerName, score: 0, streak: 0, isHost: state.isHost, joinedAt: serverTimestamp()
+      });
+      subscribeRoom(code);
+      showView(data.status === 'playing' ? 'view-game' : 'view-lobby');
     }
 
     function subscribeRoom(code) {
       cleanupListeners();
-      state.unsubRoom = onSnapshot(doc(db, 'rooms', code), (snap) => {
+      state.unsubRoom = onSnapshot(doc(db, 'rooms', code), { includeMetadataChanges: false }, (snap) => {
         if (!snap.exists()) return;
         const data = snap.data();
         const prevIndex = state.roomData ? state.roomData.roundIndex : -1;
@@ -1299,6 +830,7 @@
         state.timerSeconds = data.timerSeconds;
         state.category = data.category;
         state.words = data.words || [];
+        state.roundSolvers = data.roundSolvers || [];
         state.isHost = data.hostId === state.playerId;
 
         $('lobby-code').textContent = code;
@@ -1306,14 +838,22 @@
         $('host-controls').classList.toggle('hidden', !state.isHost);
         $('waiting-host-msg').classList.toggle('hidden', state.isHost);
 
+        renderRaceStrip();
+
         if (data.status === 'playing') {
           showView('view-game');
           if (data.roundIndex !== prevIndex || !$('answer-slots').children.length) {
             state.roundIndex = data.roundIndex;
+            state.roundStartedAtMs = data.roundStartedAtMs || Date.now();
             startRound();
           }
+          // Se todos os jogadores presentes já acertaram, avança rápido em 1.8s
+          const totalPlayers = Math.max(1, state.players.length);
+          if (state.roundSolvers.length >= totalPlayers && !state.advanceTriggered) {
+            scheduleQuickAdvance(1800);
+          }
         } else if (data.status === 'finished') {
-          stopTimer();
+          stopTimers();
           renderPodium();
           showView('view-podium');
         } else {
@@ -1322,9 +862,10 @@
       });
 
       state.unsubPlayers = onSnapshot(collection(db, 'rooms', code, 'players'), (qs) => {
-        state.players = [];
-        qs.forEach(d => state.players.push({ id: d.id, ...d.data() }));
-        state.players.sort((a, b) => (b.score || 0) - (a.score || 0));
+        const list = [];
+        qs.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.score || 0) - (a.score || 0));
+        state.players = list;
         renderLobbyPlayers();
         renderLeaderboard();
       });
@@ -1347,7 +888,7 @@
 
     function renderLeaderboard() {
       const list = state.mode === 'solo'
-        ? [{ id: state.playerId, name: state.playerName, score: state.soloScore, streak: state.streak }]
+        ? [{ id: state.playerId, name: state.playerName, score: state.soloScore }]
         : state.players;
       $('leaderboard').innerHTML = list.map((p, idx) => `
         <div class="lb-item ${p.id === state.playerId ? 'me' : ''}">
@@ -1358,37 +899,41 @@
       $('lb-streak').textContent = state.streak > 1 ? `🔥 ${state.streak}x` : '';
     }
 
+    function renderRaceStrip() {
+      if (state.mode === 'solo' || !state.roundSolvers.length) {
+        $('race-strip').innerHTML = '';
+        return;
+      }
+      $('race-strip').innerHTML = '<span>Ordem de acerto:</span>' + state.roundSolvers.map((s, i) => `
+        <span class="race-chip">${i + 1}º ${escapeHtml(s.name)} (+${s.points})</span>
+      `).join('');
+    }
+
     function startSoloGame() {
       cleanupListeners();
-      state.mode = 'solo';
-      state.isHost = true;
+      state.mode = 'solo'; state.isHost = true;
       state.playerName = getPlayerName();
       state.rounds = Number($('opt-rounds').value);
       state.timerSeconds = Number($('opt-timer').value);
       state.category = $('opt-category').value;
       state.words = pickWords(state.rounds, state.category);
-      state.roundIndex = 0;
-      state.soloScore = 0;
-      state.streak = 0;
+      state.roundIndex = 0; state.soloScore = 0; state.streak = 0;
+      state.roundStartedAtMs = Date.now();
       showView('view-game');
       renderLeaderboard();
       startRound();
     }
 
-    // =========================================================================
-    // LÓGICA DA RODADA E PEÇAS 3D
-    // =========================================================================
     function startRound() {
       const current = state.words[state.roundIndex];
-      if (!current) {
-        finishGame();
-        return;
-      }
+      if (!current) { finishGame(); return; }
+      stopTimers();
       state.scrambled = scrambleWord(current.word);
       state.selectedIndices = [];
       state.usedHint = false;
       state.roundLocked = false;
-      state.timeLeft = state.timerSeconds;
+      state.advanceTriggered = false;
+      if (state.mode === 'solo') state.roundStartedAtMs = Date.now();
 
       $('game-round-badge').textContent = `Rodada ${state.roundIndex + 1}/${state.words.length}`;
       $('game-cat-badge').textContent = current.category;
@@ -1399,9 +944,9 @@
       $('btn-submit').disabled = false;
       $('btn-hint').disabled = false;
 
+      renderRaceStrip();
       renderTiles();
-      startTimer();
-      renderLeaderboard();
+      startSyncedTimer();
     }
 
     function renderTiles(statusClass = '') {
@@ -1414,8 +959,7 @@
         const div = document.createElement('div');
         const poolIdx = state.selectedIndices[i];
         if (poolIdx !== undefined) {
-          div.className = `tile filled ${statusClass}`;
-          div.style.animationDelay = statusClass === 'correct' ? `${i * 0.05}s` : '0s';
+          div.className = `tile filled ${statusClass}`; div.style.animationDelay = statusClass === 'correct' ? `${i * 0.045}s` : '0s';
           div.textContent = state.scrambled[poolIdx];
           div.onclick = () => {
             if (state.roundLocked) return;
@@ -1435,44 +979,31 @@
       state.scrambled.forEach((ch, idx) => {
         const div = document.createElement('div');
         const used = state.selectedIndices.includes(idx);
-        div.className = `tile ${used ? 'used' : ''}`;
-        div.textContent = ch;
-        div.onclick = () => {
-          if (state.roundLocked || used) return;
-          state.selectedIndices.push(idx);
-          SFX.click();
-          renderTiles();
-        };
-        poolEl.appendChild(div);
-      });
-    }
-
-    function startTimer() {
-      stopTimer();
-      updateTimerUI();
-      state.timerHandle = setInterval(() => {
-        state.timeLeft--;
-        updateTimerUI();
-        if (state.timeLeft <= 5 && state.timeLeft > 0) SFX.tick();
+        div.className = `tile ${used ? 'used' : ''}`; div.textContent = ch; div.onclick = () => { if (state.roundLocked \vert{}\vert{} used) return; state.selectedIndices.push(idx); SFX.click(); renderTiles(); }; poolEl.appendChild(div); }); }  function startSyncedTimer() { const tick = () => { const elapsed = (Date.now() - state.roundStartedAtMs) / 1000; state.timeLeft = Math.max(0, Math.ceil(state.timerSeconds - elapsed)); $('timer-val').textContent = state.timeLeft; const pct = Math.max(0, (state.timerSeconds - elapsed) / state.timerSeconds * 100); $('progress-fill').style.width = `${pct}%`;
+        $('timer-box').classList.toggle('urgent', state.timeLeft <= 5 && !state.roundLocked);
+        if (state.timeLeft <= 5 && state.timeLeft > 0 && !state.roundLocked) SFX.tick();
         if (state.timeLeft <= 0) {
-          stopTimer();
+          clearInterval(state.timerHandle);
           handleTimeout();
         }
-      }, 1000);
+      };
+      tick();
+      state.timerHandle = setInterval(tick, 250);
     }
 
-    function stopTimer() {
-      if (state.timerHandle) {
-        clearInterval(state.timerHandle);
-        state.timerHandle = null;
-      }
+    function stopTimers() {
+      if (state.timerHandle) { clearInterval(state.timerHandle); state.timerHandle = null; }
+      if (state.advanceHandle) { clearTimeout(state.advanceHandle); state.advanceHandle = null; }
     }
 
-    function updateTimerUI() {
-      $('timer-val').textContent = Math.max(0, state.timeLeft);
-      const pct = Math.max(0, (state.timeLeft / state.timerSeconds) * 100);
-      $('progress-fill').style.width = `${pct}%`;
-      $('timer-box').classList.toggle('urgent', state.timeLeft <= 5 && !state.roundLocked);
+    function scheduleQuickAdvance(delayMs = 2000) {
+      if (state.advanceTriggered) return;
+      state.advanceTriggered = true;
+      state.advanceHandle = setTimeout(() => {
+        if (state.mode === 'solo' || state.isHost) {
+          goNextRound();
+        }
+      }, delayMs);
     }
 
     async function submitGuess() {
@@ -1484,97 +1015,101 @@
         return;
       }
 
-      if (guess === current.word) {
-        state.roundLocked = true;
-        stopTimer();
-        state.streak++;
-        const base = 100;
-        const timeBonus = Math.round(state.timeLeft * 3);
-        const streakBonus = state.streak > 1 ? (state.streak - 1) * 25 : 0;
-        const hintPenalty = state.usedHint ? 25 : 0;
-        const gained = Math.max(40, base + timeBonus + streakBonus - hintPenalty);
-
-        renderTiles('correct');
-        SFX.win(state.streak);
-        launchConfetti(state.streak > 2 ? 110 : 75);
-        spawnFloatText(`+${gained} pts${state.streak > 1 ? ` 🔥 ${state.streak}x` : '!'}`);
-
-        const fb = $('feedback-banner');
-        fb.className = 'feedback-banner win';
-        fb.textContent = `✨ Acertou! "${current.word}" (+${gained} pts)`;
-        $('btn-submit').disabled = true;
-        $('btn-hint').disabled = true;
-
-        await savePlayerScore(gained);
-        showNextControl();
-      } else {
+      if (guess !== current.word) {
         SFX.wrong();
         renderTiles('wrong');
-        const fb = $('feedback-banner');
-        fb.className = 'feedback-banner fail';
-        fb.textContent = 'Ops! Ainda não é essa palavra. Tente reorganizar!';
-        setTimeout(() => {
-          if (!state.roundLocked) renderTiles();
-        }, 420);
-      }
-    }
-
-    function handleTimeout() {
-      state.roundLocked = true;
-      state.streak = 0;
-      const current = state.words[state.roundIndex];
-      SFX.wrong();
-      const fb = $('feedback-banner');
-      fb.className = 'feedback-banner fail';
-      fb.textContent = `⏱ Tempo esgotado! A palavra era "${current.word}".`;
-      $('btn-submit').disabled = true;
-      $('btn-hint').disabled = true;
-      renderLeaderboard();
-      showNextControl();
-    }
-
-    async function savePlayerScore(gained) {
-      if (state.mode === 'solo') {
-        state.soloScore += gained;
-        renderLeaderboard();
+        $('feedback-banner').className = 'feedback-banner fail';
+        $('feedback-banner').textContent = 'Ops! Ainda não é essa palavra.';
+        setTimeout(() => { if (!state.roundLocked) renderTiles(); }, 380);
         return;
       }
-      try {
-        const me = state.players.find(p => p.id === state.playerId);
-        const newScore = (me?.score || 0) + gained;
-        await updateDoc(doc(db, 'rooms', state.roomCode, 'players', state.playerId), {
-          score: newScore,
-          streak: state.streak
-        });
-      } catch (e) { console.error(e); }
-    }
 
-    function showNextControl() {
-      const isLast = state.roundIndex >= state.words.length - 1;
+      state.roundLocked = true;
+      state.streak++;
+      $('btn-submit').disabled = true;
+      $('btn-hint').disabled = true;
+      renderTiles('correct');
+
+      let rank = 1;
+      if (state.mode === 'online') {
+        const roomRef = doc(db, 'rooms', state.roomCode);
+        const playerRef = doc(db, 'rooms', state.roomCode, 'players', state.playerId);
+        try {
+          const result = await runTransaction(db, async (tx) => {
+            const rSnap = await tx.get(roomRef);
+            const pSnap = await tx.get(playerRef);
+            if (!rSnap.exists()) return { rank: 1, gained: 120 };
+            const rData = rSnap.data();
+            const solvers = Array.isArray(rData.roundSolvers) ? [...rData.roundSolvers] : [];
+            if (solvers.some(s => s.id === state.playerId)) {
+              return { rank: solvers.findIndex(s => s.id === state.playerId) + 1, gained: 0, already: true };
+            }
+            const pos = solvers.length; // 0 = 1º, 1 = 2º, 2 = 3º...
+            const rankBonus = RANK_BONUS[pos] ?? 8;
+            const timeBonus = Math.round(state.timeLeft * 2);
+            const hintPenalty = state.usedHint ? 20 : 0;
+            const gained = Math.max(25, rankBonus + timeBonus - hintPenalty);
+
+            solvers.push({ id: state.playerId, name: state.playerName, points: gained });
+            tx.update(roomRef, { roundSolvers: solvers });
+
+            const prevScore = pSnap.exists() ? (pSnap.data().score || 0) : 0;
+            tx.update(playerRef, { score: prevScore + gained, streak: state.streak });
+            return { rank: pos + 1, gained, already: false };
+          });
+
+          rank = result.rank;
+          const gained = result.gained;
+          SFX.win(state.streak);
+          launchConfetti(rank === 1 ? 115 : 65);
+          spawnFloatText(`${rank}º LUGAR! +${gained} pts`);
+          $('feedback-banner').className = 'feedback-banner win';
+          $('feedback-banner').textContent = `🏆 Você foi o ${rank}º a acertar "${current.word}" (+${gained} pts)`; } catch (e) { console.error(e); } } else { const gained = Math.max(50, RANK_BONUS[0] + Math.round(state.timeLeft * 2) - (state.usedHint ? 20 : 0)); state.soloScore += gained; renderLeaderboard(); SFX.win(state.streak); launchConfetti(90); spawnFloatText(`+${gained} pts!`);
+        $('feedback-banner').className = 'feedback-banner win';
+        $('feedback-banner').textContent = `✨ Acertou "${current.word}" (+${gained} pts)`;
+        scheduleQuickAdvance(1700);
+      }
+
       if (state.mode === 'solo' || state.isHost) {
-        $('btn-next-round').textContent = isLast ? 'Ver Pódio Final 🏆' : 'Próxima Rodada →';
+        $('btn-next-round').textContent = state.roundIndex >= state.words.length - 1 ? 'Ver Pódio Final 🏆' : 'Próxima Rodada →';
         $('btn-next-round').classList.remove('hidden');
       }
     }
 
+    function handleTimeout() {
+      if (state.roundLocked) return;
+      state.roundLocked = true;
+      state.streak = 0;
+      const current = state.words[state.roundIndex];
+      SFX.wrong();
+      $('feedback-banner').className = 'feedback-banner fail';
+      $('feedback-banner').textContent = `⏱ Tempo esgotado! Era "${current.word}".`;
+      $('btn-submit').disabled = true;
+      $('btn-hint').disabled = true;
+      scheduleQuickAdvance(1800);
+    }
+
     async function goNextRound() {
-      const isLast = state.roundIndex >= state.words.length - 1;
-      if (isLast) {
+      stopTimers();
+      const nextIdx = state.roundIndex + 1;
+      if (nextIdx >= state.words.length) {
         await finishGame();
         return;
       }
       if (state.mode === 'solo') {
-        state.roundIndex++;
+        state.roundIndex = nextIdx;
         startRound();
       } else if (state.isHost) {
         await updateDoc(doc(db, 'rooms', state.roomCode), {
-          roundIndex: state.roundIndex + 1
+          roundIndex: nextIdx,
+          roundStartedAtMs: Date.now(),
+          roundSolvers: []
         });
       }
     }
 
     async function finishGame() {
-      stopTimer();
+      stopTimers();
       if (state.mode === 'online' && state.isHost) {
         await updateDoc(doc(db, 'rooms', state.roomCode), { status: 'finished' });
       }
@@ -1591,121 +1126,8 @@
 
       const top = [list[1], list[0], list[2]];
       const labels = ['2º', '1º', '3º'];
-      $('podium-grid').innerHTML = top.map((p, idx) => `
-        <div class="podium-step ${idx === 1 ? 'first' : ''}">
-          <div class="podium-rank">${labels[idx]}</div>
+      $('podium-grid').innerHTML = top.map((p, i) => `
+        <div class="podium-step ${i === 1 ? 'first' : ''}">
+          <div class="podium-rank">${labels[i]}</div>
           <div style="font-weight:800;margin:4px 0;">${p ? escapeHtml(p.name) : '—'}</div>
-          <div style="color:var(--terracotta);font-weight:800;">${p ? `${p.score || 0} pts` : ''}</div>
-        </div>
-      `).join('');
-
-      $('final-ranking').innerHTML = list.map((p, idx) => `
-        <div class="lb-item ${p.id === state.playerId ? 'me' : ''}">
-          <span>${idx + 1}º ${escapeHtml(p.name)}</span>
-          <span class="lb-score">${p.score || 0} pts</span>
-        </div>
-      `).join('');
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[s]));
-    }
-
-    // =========================================================================
-    // EVENTOS E TECLADO
-    // =========================================================================
-    $('mute-btn').onclick = () => {
-      muted = !muted;
-      $('mute-btn').textContent = muted ? '🔇 Mudo' : '🔊 Som';
-    };
-
-    $('btn-create-room').onclick = createOnlineRoom;
-    $('btn-join-room').onclick = joinOnlineRoom;
-    $('btn-solo').onclick = startSoloGame;
-
-    $('btn-copy-code').onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(state.roomCode || '');
-        showToast('Código copiado!');
-      } catch {
-        showToast(`Código: ${state.roomCode}`);
-      }
-    };
-
-    $('btn-start-game').onclick = async () => {
-      if (state.mode === 'online' && state.isHost) {
-        await updateDoc(doc(db, 'rooms', state.roomCode), { status: 'playing', roundIndex: 0 });
-      }
-    };
-
-    $('btn-leave-lobby').onclick = () => { cleanupListeners(); stopTimer(); showView('view-home'); };
-    $('btn-exit-game').onclick = () => { cleanupListeners(); stopTimer(); showView('view-home'); };
-    $('btn-back-home').onclick = () => { cleanupListeners(); stopTimer(); showView('view-home'); };
-
-    $('btn-play-again').onclick = async () => {
-      if (state.mode === 'solo') {
-        startSoloGame();
-      } else if (state.isHost) {
-        const words = pickWords(state.rounds, state.category);
-        await updateDoc(doc(db, 'rooms', state.roomCode), {
-          status: 'playing', roundIndex: 0, words
-        });
-      } else {
-        showToast('Aguardando o anfitrião reiniciar.');
-      }
-    };
-
-    $('btn-shuffle').onclick = () => {
-      if (state.roundLocked) return;
-      state.selectedIndices = [];
-      state.scrambled = scrambleWord(state.words[state.roundIndex].word);
-      SFX.shuffle();
-      renderTiles();
-    };
-
-    $('btn-clear').onclick = () => {
-      if (state.roundLocked) return;
-      state.selectedIndices = [];
-      SFX.remove();
-      renderTiles();
-    };
-
-    $('btn-hint').onclick = () => {
-      if (state.roundLocked) return;
-      state.usedHint = true;
-      $('hint-text').textContent = `💡 Dica: ${state.words[state.roundIndex].hint}`;
-      $('btn-hint').disabled = true;
-    };
-
-    $('btn-submit').onclick = submitGuess;
-    $('btn-next-round').onclick = goNextRound;
-
-    window.addEventListener('keydown', (e) => {
-      if ($('view-game').classList.contains('hidden') || state.roundLocked) return;
-      if (e.key === 'Backspace') {
-        if (state.selectedIndices.length > 0) {
-          state.selectedIndices.pop();
-          SFX.remove();
-          renderTiles();
-        }
-        return;
-      }
-      if (e.key === 'Enter') {
-        submitGuess();
-        return;
-      }
-      const key = e.key.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      if (/^[A-Z]$/.test(key)) {
-        const idx = state.scrambled.findIndex((ch, i) => ch === key && !state.selectedIndices.includes(i));
-        if (idx !== -1) {
-          state.selectedIndices.push(idx);
-          SFX.click();
-          renderTiles();
-        }
-      }
-    });
-  </script>
-</body>
-</html>
+          <div style="color:var(--terracotta);font-weight:8
