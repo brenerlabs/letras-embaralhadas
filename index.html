@@ -614,7 +614,9 @@
 
     let app, auth, db, firebaseReady = false;
     let audioCtx = null, muted = false;
-    let canvas = document.getElementById('confetti-canvas'), cctx = canvas.getContext('2d'), particles = [], animRunning = false;
+    const canvas = document.getElementById('confetti-canvas');
+    const cctx = canvas.getContext('2d');
+    let particles = [], animRunning = false;
 
     const $ = (id) => document.getElementById(id);
 
@@ -756,20 +758,32 @@
       return Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
     }
 
-    // Firebase init
+    function markFirestoreReady(label = 'Online (Sync Rápido)') {
+      firebaseReady = true;
+      $('conn-status').innerHTML = `<span class="dot"></span>${label}`;
+    }
+
     try {
       app = initializeApp(firebaseConfig);
       auth = getAuth(app);
       db = getFirestore(app);
-      signInAnonymously(auth).catch(() => {});
       onAuthStateChanged(auth, (user) => {
         if (user) {
           state.playerId = user.uid;
-          firebaseReady = true;
-          $('conn-status').innerHTML = '<span class="dot"></span>Online (Sync Rápido)';
+          markFirestoreReady();
         }
       });
-    } catch {
+      signInAnonymously(auth).catch((err) => {
+        console.warn('Auth anônimo falhou, usando ID de sessão:', err?.code || err);
+        markFirestoreReady('Online (Sessão)');
+      });
+      setTimeout(() => {
+        if (!firebaseReady && db) {
+          markFirestoreReady('Online (Sessão)');
+        }
+      }, 3500);
+    } catch (err) {
+      console.error(err);
       $('conn-status').innerHTML = '<span class="dot offline"></span>Modo Local';
     }
 
@@ -778,7 +792,7 @@
     }
 
     async function createOnlineRoom() {
-      if (!firebaseReady) { showToast('Conectando ao Firebase...'); return; }
+      if (!db) { showToast('Firestore indisponível; use Modo Solo.'); return; }
       state.playerName = getPlayerName();
       state.mode = 'online'; state.isHost = true;
       state.rounds = Number($('opt-rounds').value);
@@ -788,35 +802,45 @@
       state.roomCode = code;
       const words = pickWords(state.rounds, state.category);
 
-      await setDoc(doc(db, 'rooms', code), {
-        hostId: state.playerId, status: 'waiting', rounds: state.rounds,
-        timerSeconds: state.timerSeconds, category: state.category,
-        roundIndex: 0, roundStartedAtMs: Date.now(), roundSolvers: [],
-        words, createdAt: serverTimestamp()
-      });
-      await setDoc(doc(db, 'rooms', code, 'players', state.playerId), {
-        name: state.playerName, score: 0, streak: 0, isHost: true, joinedAt: serverTimestamp()
-      });
-      subscribeRoom(code);
-      showView('view-lobby');
+      try {
+        await setDoc(doc(db, 'rooms', code), {
+          hostId: state.playerId, status: 'waiting', rounds: state.rounds,
+          timerSeconds: state.timerSeconds, category: state.category,
+          roundIndex: 0, roundStartedAtMs: Date.now(), roundSolvers: [],
+          words, createdAt: serverTimestamp()
+        });
+        await setDoc(doc(db, 'rooms', code, 'players', state.playerId), {
+          name: state.playerName, score: 0, streak: 0, isHost: true, joinedAt: serverTimestamp()
+        });
+        subscribeRoom(code);
+        showView('view-lobby');
+      } catch (e) {
+        console.error(e);
+        showToast('Erro ao criar sala: confira as regras do Firestore.');
+      }
     }
 
     async function joinOnlineRoom() {
-      if (!firebaseReady) { showToast('Conectando ao Firebase...'); return; }
+      if (!db) { showToast('Firestore indisponível; use Modo Solo.'); return; }
       const code = $('room-code-input').value.trim().toUpperCase();
       if (code.length !== 4) { showToast('Digite um código de 4 letras.'); return; }
-      const snap = await getDoc(doc(db, 'rooms', code));
-      if (!snap.exists()) { showToast('Sala não encontrada.'); return; }
-      const data = snap.data();
-      state.playerName = getPlayerName();
-      state.mode = 'online'; state.roomCode = code;
-      state.isHost = data.hostId === state.playerId;
+      try {
+        const snap = await getDoc(doc(db, 'rooms', code));
+        if (!snap.exists()) { showToast('Sala não encontrada.'); return; }
+        const data = snap.data();
+        state.playerName = getPlayerName();
+        state.mode = 'online'; state.roomCode = code;
+        state.isHost = data.hostId === state.playerId;
 
-      await setDoc(doc(db, 'rooms', code, 'players', state.playerId), {
-        name: state.playerName, score: 0, streak: 0, isHost: state.isHost, joinedAt: serverTimestamp()
-      });
-      subscribeRoom(code);
-      showView(data.status === 'playing' ? 'view-game' : 'view-lobby');
+        await setDoc(doc(db, 'rooms', code, 'players', state.playerId), {
+          name: state.playerName, score: 0, streak: 0, isHost: state.isHost, joinedAt: serverTimestamp()
+        });
+        subscribeRoom(code);
+        showView(data.status === 'playing' ? 'view-game' : 'view-lobby');
+      } catch (e) {
+        console.error(e);
+        showToast('Erro ao entrar na sala.');
+      }
     }
 
     function subscribeRoom(code) {
@@ -847,7 +871,6 @@
             state.roundStartedAtMs = data.roundStartedAtMs || Date.now();
             startRound();
           }
-          // Se todos os jogadores presentes já acertaram, avança rápido em 1.8s
           const totalPlayers = Math.max(1, state.players.length);
           if (state.roundSolvers.length >= totalPlayers && !state.advanceTriggered) {
             scheduleQuickAdvance(1800);
@@ -959,7 +982,8 @@
         const div = document.createElement('div');
         const poolIdx = state.selectedIndices[i];
         if (poolIdx !== undefined) {
-          div.className = `tile filled ${statusClass}`; div.style.animationDelay = statusClass === 'correct' ? `${i * 0.045}s` : '0s';
+          div.className = `tile filled ${statusClass}`;
+          div.style.animationDelay = statusClass === 'correct' ? `${i * 0.045}s` : '0s';
           div.textContent = state.scrambled[poolIdx];
           div.onclick = () => {
             if (state.roundLocked) return;
@@ -979,7 +1003,25 @@
       state.scrambled.forEach((ch, idx) => {
         const div = document.createElement('div');
         const used = state.selectedIndices.includes(idx);
-        div.className = `tile ${used ? 'used' : ''}`; div.textContent = ch; div.onclick = () => { if (state.roundLocked \vert{}\vert{} used) return; state.selectedIndices.push(idx); SFX.click(); renderTiles(); }; poolEl.appendChild(div); }); }  function startSyncedTimer() { const tick = () => { const elapsed = (Date.now() - state.roundStartedAtMs) / 1000; state.timeLeft = Math.max(0, Math.ceil(state.timerSeconds - elapsed)); $('timer-val').textContent = state.timeLeft; const pct = Math.max(0, (state.timerSeconds - elapsed) / state.timerSeconds * 100); $('progress-fill').style.width = `${pct}%`;
+        div.className = `tile ${used ? 'used' : ''}`;
+        div.textContent = ch;
+        div.onclick = () => {
+          if (state.roundLocked || used) return;
+          state.selectedIndices.push(idx);
+          SFX.click();
+          renderTiles();
+        };
+        poolEl.appendChild(div);
+      });
+    }
+
+    function startSyncedTimer() {
+      const tick = () => {
+        const elapsed = (Date.now() - state.roundStartedAtMs) / 1000;
+        state.timeLeft = Math.max(0, Math.ceil(state.timerSeconds - elapsed));
+        $('timer-val').textContent = state.timeLeft;
+        const pct = Math.max(0, (state.timerSeconds - elapsed) / state.timerSeconds * 100);
+        $('progress-fill').style.width = `${pct}%`;
         $('timer-box').classList.toggle('urgent', state.timeLeft <= 5 && !state.roundLocked);
         if (state.timeLeft <= 5 && state.timeLeft > 0 && !state.roundLocked) SFX.tick();
         if (state.timeLeft <= 0) {
@@ -1044,7 +1086,7 @@
             if (solvers.some(s => s.id === state.playerId)) {
               return { rank: solvers.findIndex(s => s.id === state.playerId) + 1, gained: 0, already: true };
             }
-            const pos = solvers.length; // 0 = 1º, 1 = 2º, 2 = 3º...
+            const pos = solvers.length;
             const rankBonus = RANK_BONUS[pos] ?? 8;
             const timeBonus = Math.round(state.timeLeft * 2);
             const hintPenalty = state.usedHint ? 20 : 0;
@@ -1064,7 +1106,17 @@
           launchConfetti(rank === 1 ? 115 : 65);
           spawnFloatText(`${rank}º LUGAR! +${gained} pts`);
           $('feedback-banner').className = 'feedback-banner win';
-          $('feedback-banner').textContent = `🏆 Você foi o ${rank}º a acertar "${current.word}" (+${gained} pts)`; } catch (e) { console.error(e); } } else { const gained = Math.max(50, RANK_BONUS[0] + Math.round(state.timeLeft * 2) - (state.usedHint ? 20 : 0)); state.soloScore += gained; renderLeaderboard(); SFX.win(state.streak); launchConfetti(90); spawnFloatText(`+${gained} pts!`);
+          $('feedback-banner').textContent = `🏆 Você foi o ${rank}º a acertar "${current.word}" (+${gained} pts)`;
+        } catch (e) {
+          console.error(e);
+        }
+      } else {
+        const gained = Math.max(50, RANK_BONUS[0] + Math.round(state.timeLeft * 2) - (state.usedHint ? 20 : 0));
+        state.soloScore += gained;
+        renderLeaderboard();
+        SFX.win(state.streak);
+        launchConfetti(90);
+        spawnFloatText(`+${gained} pts!`);
         $('feedback-banner').className = 'feedback-banner win';
         $('feedback-banner').textContent = `✨ Acertou "${current.word}" (+${gained} pts)`;
         scheduleQuickAdvance(1700);
@@ -1130,4 +1182,84 @@
         <div class="podium-step ${i === 1 ? 'first' : ''}">
           <div class="podium-rank">${labels[i]}</div>
           <div style="font-weight:800;margin:4px 0;">${p ? escapeHtml(p.name) : '—'}</div>
-          <div style="color:var(--terracotta);font-weight:8
+          <div style="color:var(--terracotta);font-weight:800;">${p ? `${p.score || 0} pts` : ''}</div>
+        </div>
+      `).join('');
+
+      $('final-ranking').innerHTML = list.map((p, i) => `
+        <div class="lb-item ${p.id === state.playerId ? 'me' : ''}">
+          <span>${i + 1}º ${escapeHtml(p.name)}</span>
+          <span class="lb-score">${p.score || 0} pts</span>
+        </div>
+      `).join('');
+    }
+
+    $('mute-btn').onclick = () => { muted = !muted; $('mute-btn').textContent = muted ? '🔇 Mudo' : '🔊 Som'; };
+    $('btn-create-room').onclick = createOnlineRoom;
+    $('btn-join-room').onclick = joinOnlineRoom;
+    $('btn-solo').onclick = startSoloGame;
+
+    $('btn-copy-code').onclick = async () => {
+      try { await navigator.clipboard.writeText(state.roomCode || ''); showToast('Código copiado!'); }
+      catch { showToast(`Código: ${state.roomCode}`); }
+    };
+
+    $('btn-start-game').onclick = async () => {
+      if (state.mode === 'online' && state.isHost) {
+        await updateDoc(doc(db, 'rooms', state.roomCode), {
+          status: 'playing', roundIndex: 0, roundStartedAtMs: Date.now(), roundSolvers: []
+        });
+      }
+    };
+
+    $('btn-leave-lobby').onclick = () => { cleanupListeners(); stopTimers(); showView('view-home'); };
+    $('btn-exit-game').onclick = () => { cleanupListeners(); stopTimers(); showView('view-home'); };
+    $('btn-back-home').onclick = () => { cleanupListeners(); stopTimers(); showView('view-home'); };
+
+    $('btn-play-again').onclick = async () => {
+      if (state.mode === 'solo') startSoloGame();
+      else if (state.isHost) {
+        await updateDoc(doc(db, 'rooms', state.roomCode), {
+          status: 'playing', roundIndex: 0, roundStartedAtMs: Date.now(), roundSolvers: []
+        });
+      }
+    };
+
+    $('btn-shuffle').onclick = () => {
+      if (state.roundLocked) return;
+      state.selectedIndices = [];
+      state.scrambled = scrambleWord(state.words[state.roundIndex].word);
+      SFX.shuffle(); renderTiles();
+    };
+
+    $('btn-clear').onclick = () => {
+      if (state.roundLocked) return;
+      state.selectedIndices = []; SFX.remove(); renderTiles();
+    };
+
+    $('btn-hint').onclick = () => {
+      if (state.roundLocked) return;
+      state.usedHint = true;
+      $('hint-text').textContent = `💡 Dica: ${state.words[state.roundIndex].hint}`;
+      $('btn-hint').disabled = true;
+    };
+
+    $('btn-submit').onclick = submitGuess;
+    $('btn-next-round').onclick = goNextRound;
+
+    window.addEventListener('keydown', (e) => {
+      if ($('view-game').classList.contains('hidden') || state.roundLocked) return;
+      if (e.key === 'Backspace') {
+        if (state.selectedIndices.length) { state.selectedIndices.pop(); SFX.remove(); renderTiles(); }
+        return;
+      }
+      if (e.key === 'Enter') { submitGuess(); return; }
+      const key = e.key.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (/^[A-Z]$/.test(key)) {
+        const idx = state.scrambled.findIndex((ch, i) => ch === key && !state.selectedIndices.includes(i));
+        if (idx !== -1) { state.selectedIndices.push(idx); SFX.click(); renderTiles(); }
+      }
+    });
+  </script>
+</body>
+</html>
