@@ -79,11 +79,12 @@
     @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
 
     label { display: block; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--navy-soft); margin-bottom: 6px; }
-    input[type="text"], select {
+    input[type="text"], select, textarea {
       width: 100%; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--border);
-      background: #fff; color: var(--navy); font-family: inherit; font-size: 0.98rem; font-weight: 600; outline: none;
+      background: #fff; color: var(--navy); font-family: inherit; font-size: 0.95rem; font-weight: 600; outline: none;
     }
-    input[type="text"]:focus, select:focus { border-color: var(--navy); }
+    textarea { resize: vertical; min-height: 92px; line-height: 1.4; }
+    input[type="text"]:focus, select:focus, textarea:focus { border-color: var(--navy); }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none;
@@ -94,6 +95,7 @@
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--navy); color: #FFFBF4; box-shadow: 0 4px 0 #101635; }
     .btn-accent { background: var(--terracotta); color: #FFFBF4; box-shadow: 0 4px 0 var(--terracotta-dark); }
+    .btn-whatsapp { background: #1F8E5A; color: #FFFBF4; box-shadow: 0 4px 0 #15623E; }
     .btn-soft { background: var(--wood-light); color: var(--wood-text); box-shadow: 0 3px 0 var(--wood-dark); }
     .btn-block { width: 100%; }
 
@@ -165,6 +167,33 @@
     .tiles-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; min-height: 62px; margin-bottom: 18px; }
     .controls-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
 
+    .reactions-bar {
+      display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+      margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border);
+    }
+    .react-btn {
+      border: 1px solid var(--border); background: #fff; border-radius: 999px;
+      padding: 6px 12px; font-size: 1.15rem; cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .react-btn:hover { transform: scale(1.14); background: #FFF8E8; }
+    .react-btn:active { transform: scale(0.95); }
+
+    .reaction-pop {
+      position: fixed; bottom: 84px; right: 24px; pointer-events: none; z-index: 1100;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(27, 36, 82, 0.92); color: #FFFBF4;
+      padding: 8px 14px; border-radius: 999px; font-size: 0.9rem; font-weight: 700;
+      box-shadow: 0 10px 24px rgba(27, 36, 82, 0.25);
+      animation: reactRise 2.2s cubic-bezier(.16,.84,.3,1) forwards;
+    }
+    @keyframes reactRise {
+      0% { opacity: 0; transform: translateY(18px) scale(0.85); }
+      14% { opacity: 1; transform: translateY(0) scale(1); }
+      80% { opacity: 1; transform: translateY(-28px) scale(1); }
+      100% { opacity: 0; transform: translateY(-56px) scale(0.92); }
+    }
+
     .feedback-banner {
       margin-top: 14px; padding: 12px 16px; border-radius: 14px; text-align: center;
       font-weight: 700; font-size: 0.95rem; min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -211,7 +240,7 @@
         <div class="brand-tile">R</div>
         <div>
           <h1>Letras <span>Embaralhadas</span></h1>
-          <small>Corrida multiplayer até 10 jogadores • 11 categorias</small>
+          <small>Corrida multiplayer até 10 jogadores • 11 categorias + Custom</small>
         </div>
       </div>
       <div class="header-actions">
@@ -223,7 +252,7 @@
     <section id="view-home" class="card">
       <h2 class="hero-title">As mesmas letras.<br><span>Quem acerta primeiro leva mais!</span></h2>
       <p class="hero-sub">
-        1º lugar da rodada ganha bônus máximo, 2º ganha menos, 3º ainda menos — e a próxima rodada só libera após todos os jogadores ativos acertarem ou o tempo zerar.
+        1º lugar da rodada ganha bônus máximo, 2º ganha menos, 3º ainda menos — com convite por link, reações ao vivo, pacote customizado e placar pronto para WhatsApp.
       </p>
 
       <div class="sample-row" aria-hidden="true">
@@ -266,6 +295,7 @@
             <label for="opt-category">Categoria</label>
             <select id="opt-category">
               <option value="Todas" selected>Todas (Misto)</option>
+              <option value="Custom">✨ Pacote Customizado (Suas palavras)</option>
               <option value="Anagramas">Anagramas Curiosos</option>
               <option value="Brasil">Brasil & Geografia</option>
               <option value="Cotidiano">Cotidiano</option>
@@ -278,6 +308,13 @@
               <option value="Natureza">Natureza & Clima</option>
               <option value="História & Arte">História & Arte</option>
             </select>
+          </div>
+          <div id="custom-pack-wrap" class="hidden" style="margin-bottom:12px;">
+            <label for="custom-words-input">Lista de palavras (uma por linha)</label>
+            <textarea id="custom-words-input" placeholder="Ex.:&#10;CHURRASCO: Tema do sábado&#10;FAMILIA: Reunião de fim de ano&#10;VIAGEM: Férias na praia"></textarea>
+            <small style="display:block;color:var(--muted);margin-top:4px;font-size:0.74rem;font-weight:600;">
+              Use <strong>PALAVRA: Dica</strong> (a dica é opcional). Acentos são removidos automaticamente.
+            </small>
           </div>
           <button id="btn-create-room" class="btn btn-accent btn-block">Criar Sala Multiplayer</button>
         </div>
@@ -304,7 +341,8 @@
           <div id="lobby-code" class="room-code">----</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="btn-copy-code" class="btn btn-soft">Copiar código</button>
+          <button id="btn-copy-link" class="btn btn-primary">🔗 Copiar Link</button>
+          <button id="btn-copy-code" class="btn btn-soft">Copiar Código</button>
           <button id="btn-leave-lobby" class="icon-btn">Sair</button>
         </div>
       </div>
@@ -356,6 +394,15 @@
             <button id="btn-force-next" class="btn btn-soft hidden">Forçar próxima rodada</button>
             <button id="btn-exit-game" class="icon-btn">Sair da partida</button>
           </div>
+
+          <div class="reactions-bar" id="reactions-bar">
+            <span style="font-size:0.75rem;font-weight:800;color:var(--muted);text-transform:uppercase;margin-right:4px;">Reagir:</span>
+            <button class="react-btn" data-emoji="👏">👏</button>
+            <button class="react-btn" data-emoji="🤯">🤯</button>
+            <button class="react-btn" data-emoji="⏱️">⏱️</button>
+            <button class="react-btn" data-emoji="🔥">🔥</button>
+            <button class="react-btn" data-emoji="😂">😂</button>
+          </div>
         </div>
 
         <aside class="card" style="padding:16px;">
@@ -378,6 +425,7 @@
       <div id="final-ranking" class="lb-list" style="margin-bottom:20px;"></div>
 
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button id="btn-share-whatsapp" class="btn btn-whatsapp">📲 Copiar / WhatsApp</button>
         <button id="btn-play-again" class="btn btn-accent">Jogar Novamente</button>
         <button id="btn-back-home" class="btn btn-soft">Voltar ao Início</button>
       </div>
@@ -415,7 +463,7 @@
       { word: "MERCADO", category: "Anagramas", hint: "Onde se compra mantimentos" },
       { word: "CORAGEM", category: "Anagramas", hint: "Enfrentar o medo com firmeza" },
       { word: "PEDRA", category: "Anagramas", hint: "Mesmas letras de PADRE" },
-      { word: "LATIM", category: "Anagramas", hint: "Mesmas letras de MITLA / língua antiga" },
+      { word: "LATIM", category: "Anagramas", hint: "Língua antiga" },
 
       // Brasil & Geografia
       { word: "MARANHAO", category: "Brasil", hint: "Estado dos Lençóis e do bumba meu boi" },
@@ -533,7 +581,7 @@
       { word: "MOSAICO", category: "História & Arte", hint: "Imagem feita de pequenas peças" },
       { word: "MANUSCRITO", category: "História & Arte", hint: "Texto antigo escrito à mão" },
       { word: "SINFONIA", category: "História & Arte", hint: "Composição para orquestra" },
-      { word: "AFRESCO".toUpperCase(), category: "História & Arte", hint: "Pintura mural em gesso úmido" },
+      { word: "AFRESCO", category: "História & Arte", hint: "Pintura mural em gesso úmido" },
       { word: "ACROPOLIS", category: "História & Arte", hint: "Conjunto histórico grego" },
       { word: "LITOGRAFIA", category: "História & Arte", hint: "Técnica de gravura em pedra" }
     ];
@@ -573,6 +621,7 @@
       timeLeft: 30,
       timerHandle: null,
       heartbeatHandle: null,
+      lastReactionId: null,
       streak: 0,
       soloScore: 0,
       roomData: null,
@@ -610,6 +659,7 @@
       remove: () => playTone(290, 0.08, 'sine', 0.07),
       shuffle: () => { playTone(320, 0.06, 'triangle', 0.06, 0); playTone(540, 0.06, 'triangle', 0.06, 0.08); },
       tick: () => playTone(880, 0.04, 'square', 0.03),
+      react: () => playTone(660, 0.09, 'sine', 0.08),
       wrong: () => { playTone(210, 0.16, 'sawtooth', 0.09, 0); playTone(165, 0.24, 'sawtooth', 0.09, 0.12); },
       win: (streak = 1) => {
         const b = Math.min(streak - 1, 5) * 35;
@@ -650,9 +700,17 @@
       setTimeout(() => el.remove(), 1350);
     }
 
+    function spawnReactionBubble(emoji, name) {
+      const el = document.createElement('div');
+      el.className = 'reaction-pop';
+      el.innerHTML = `<span style="font-size:1.3rem;">${escapeHtml(emoji)}</span><span>${escapeHtml(name)}</span>`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2250);
+    }
+
     function showToast(msg) {
       const el = $('toast'); el.textContent = msg; el.classList.remove('hidden');
-      clearTimeout(el._t); el._t = setTimeout(() => el.classList.add('hidden'), 2000);
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.add('hidden'), 2200);
     }
 
     function showView(name) {
@@ -661,6 +719,27 @@
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function normalizeWord(raw) {
+      return String(raw || '')
+        .toUpperCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^A-Z]/g, '');
+    }
+
+    function parseCustomPack(text) {
+      const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+      for (const line of lines) {
+        const [rawWord, ...hintParts] = line.split(':');
+        const word = normalizeWord(rawWord);
+        if (word.length < 3 || word.length > 16) continue;
+        const hint = hintParts.join(':').trim() || 'Palavra do pacote customizado';
+        parsed.push({ word, category: 'Custom', hint });
+      }
+      return parsed;
     }
 
     function scrambleWord(word) {
@@ -676,6 +755,18 @@
     }
 
     function pickWords(count, category) {
+      if (category === 'Custom') {
+        const custom = parseCustomPack($('custom-words-input').value);
+        if (!custom.length) {
+          showToast('Cole pelo menos 1 palavra válida (mín. 3 letras).');
+          return null;
+        }
+        for (let i = custom.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [custom[i], custom[j]] = [custom[j], custom[i]];
+        }
+        return custom.slice(0, Math.min(count, custom.length));
+      }
       const pool = category === 'Todas' ? [...WORD_BANK] : WORD_BANK.filter(w => w.category === category);
       const src = pool.length >= count ? pool : [...pool, ...WORD_BANK.filter(w => w.category !== category)];
       for (let i = src.length - 1; i > 0; i--) {
@@ -688,6 +779,24 @@
     function generateRoomCode() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
       return Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+    }
+
+    function getBaseGameUrl() {
+      return `${window.location.origin}${window.location.pathname}`;
+    }
+
+    function getInviteLink(code) {
+      return `${getBaseGameUrl()}?sala=${encodeURIComponent(code)}`;
+    }
+
+    function applyInviteCodeFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const sala = (params.get('sala') || '').trim().toUpperCase();
+      if (/^[A-Z]{4}$/.test(sala)) {
+        $('room-code-input').value = sala;
+        showToast(`Convite detectado: sala ${sala}`);
+        $('player-name').focus();
+      }
     }
 
     function markFirestoreReady(label = 'Online (Sync Instantâneo)') {
@@ -755,22 +864,41 @@
       return $('player-name').value.trim() || 'Jogador' + Math.floor(10 + Math.random() * 89);
     }
 
+    async function sendReaction(emoji) {
+      SFX.react();
+      const name = state.playerName || getPlayerName();
+      if (state.mode === 'solo' || !db || !state.roomCode) {
+        spawnReactionBubble(emoji, name);
+        return;
+      }
+      const rid = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      state.lastReactionId = rid;
+      spawnReactionBubble(emoji, name);
+      await updateDoc(doc(db, 'rooms', state.roomCode), {
+        lastReaction: { id: rid, emoji, name, at: Date.now() }
+      }).catch(() => {});
+    }
+
     async function createOnlineRoom() {
       if (!db) { showToast('Firestore indisponível; use Modo Solo.'); return; }
+      const selectedRounds = Number($('opt-rounds').value);
+      const selectedCategory = $('opt-category').value;
+      const words = pickWords(selectedRounds, selectedCategory);
+      if (!words) return;
+
       state.playerName = getPlayerName();
       state.mode = 'online'; state.isHost = true;
-      state.rounds = Number($('opt-rounds').value);
+      state.rounds = words.length;
       state.timerSeconds = Number($('opt-timer').value);
-      state.category = $('opt-category').value;
+      state.category = selectedCategory;
       const code = generateRoomCode();
       state.roomCode = code;
-      const words = pickWords(state.rounds, state.category);
 
       await setDoc(doc(db, 'rooms', code), {
-        hostId: state.playerId, status: 'waiting', rounds: state.rounds,
+        hostId: state.playerId, status: 'waiting', rounds: words.length,
         timerSeconds: state.timerSeconds, category: state.category,
         roundIndex: 0, roundStartedAtMs: Date.now(), roundSolvers: [],
-        words, createdAt: serverTimestamp()
+        lastReaction: null, words, createdAt: serverTimestamp()
       });
       await setDoc(doc(db, 'rooms', code, 'players', state.playerId), {
         name: state.playerName, score: 0, streak: 0, isHost: true,
@@ -861,6 +989,12 @@
         state.roundSolvers = data.roundSolvers || [];
         state.isHost = data.hostId === state.playerId;
 
+        if (data.lastReaction && data.lastReaction.id && data.lastReaction.id !== state.lastReactionId) {
+          const isFresh = (Date.now() - (data.lastReaction.at || 0)) < 6000;
+          state.lastReactionId = data.lastReaction.id;
+          if (isFresh) spawnReactionBubble(data.lastReaction.emoji, data.lastReaction.name || 'Jogador');
+        }
+
         $('lobby-code').textContent = code;
         $('lobby-settings-summary').textContent = `${data.rounds} rodadas • ${data.timerSeconds}s • ${data.category}`;
         $('host-controls').classList.toggle('hidden', !state.isHost);
@@ -945,14 +1079,19 @@
     }
 
     function startSoloGame() {
+      const selectedRounds = Number($('opt-rounds').value);
+      const selectedCategory = $('opt-category').value;
+      const words = pickWords(selectedRounds, selectedCategory);
+      if (!words) return;
+
       cleanupListeners();
       stopHeartbeat();
       state.mode = 'solo'; state.isHost = true;
       state.playerName = getPlayerName();
-      state.rounds = Number($('opt-rounds').value);
+      state.rounds = words.length;
       state.timerSeconds = Number($('opt-timer').value);
-      state.category = $('opt-category').value;
-      state.words = pickWords(state.rounds, state.category);
+      state.category = selectedCategory;
+      state.words = words;
       state.roundIndex = 0; state.soloScore = 0; state.streak = 0;
       state.roundStartedAtMs = Date.now();
       showView('view-game');
@@ -1197,12 +1336,16 @@
       showView('view-podium');
     }
 
+    function getFinalList() {
+      return state.mode === 'solo'
+        ? [{ id: state.playerId, name: state.playerName, score: state.soloScore }]
+        : [...state.players].sort((a, b) => (b.score || 0) - (a.score || 0));
+    }
+
     function renderPodium() {
       SFX.podium();
       launchConfetti(120);
-      const list = state.mode === 'solo'
-        ? [{ id: state.playerId, name: state.playerName, score: state.soloScore }]
-        : [...state.players].sort((a, b) => (b.score || 0) - (a.score || 0));
+      const list = getFinalList();
 
       const top = [list[1], list[0], list[2]];
       const labels = ['2º', '1º', '3º'];
@@ -1222,14 +1365,47 @@
       `).join('');
     }
 
+    function buildWhatsAppSummary() {
+      const list = getFinalList();
+      const medals = ['🥇', '🥈', '🥉'];
+      const lines = [
+        `🔤 *Letras Embaralhadas — Resultado Final*`,
+        `Categoria: ${state.category} • ${state.words.length} rodadas`,
+        ``
+      ];
+      list.forEach((p, idx) => {
+        const icon = medals[idx] || `${idx + 1}º`;
+        lines.push(`${icon} ${p.name}: *${p.score || 0} pts*`);
+      });
+      lines.push(``, `Jogue também: ${getBaseGameUrl()}`);
+      return lines.join('\n');
+    }
+
+    $('opt-category').onchange = () => {
+      $('custom-pack-wrap').classList.toggle('hidden', $('opt-category').value !== 'Custom');
+    };
+
     $('mute-btn').onclick = () => { muted = !muted; $('mute-btn').textContent = muted ? '🔇 Mudo' : '🔊 Som'; };
     $('btn-create-room').onclick = createOnlineRoom;
     $('btn-join-room').onclick = joinOnlineRoom;
     $('btn-solo').onclick = startSoloGame;
 
+    $('btn-copy-link').onclick = async () => {
+      const link = getInviteLink(state.roomCode || '');
+      try { await navigator.clipboard.writeText(link); showToast('Link de convite copiado!'); }
+      catch { showToast(link); }
+    };
+
     $('btn-copy-code').onclick = async () => {
       try { await navigator.clipboard.writeText(state.roomCode || ''); showToast('Código copiado!'); }
       catch { showToast(`Código: ${state.roomCode}`); }
+    };
+
+    $('btn-share-whatsapp').onclick = async () => {
+      const text = buildWhatsAppSummary();
+      try { await navigator.clipboard.writeText(text); showToast('Resumo copiado para colar no WhatsApp!'); }
+      catch {}
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     };
 
     $('btn-start-game').onclick = async () => {
@@ -1249,7 +1425,7 @@
       if (state.mode === 'solo') startSoloGame();
       else if (state.isHost) {
         const startedAt = Date.now();
-        const words = pickWords(state.rounds, state.category);
+        const words = pickWords(state.rounds, state.category) || state.words;
         await updateDoc(doc(db, 'rooms', state.roomCode), {
           status: 'playing', roundIndex: 0, roundStartedAtMs: startedAt, roundSolvers: [], words
         });
@@ -1279,6 +1455,10 @@
     $('btn-next-round').onclick = () => goNextRound(false);
     $('btn-force-next').onclick = () => goNextRound(true);
 
+    document.querySelectorAll('.react-btn').forEach(btn => {
+      btn.onclick = () => sendReaction(btn.dataset.emoji);
+    });
+
     window.addEventListener('keydown', (e) => {
       if ($('view-game').classList.contains('hidden') || state.roundLocked) return;
       if (e.key === 'Backspace') {
@@ -1292,6 +1472,8 @@
         if (idx !== -1) { state.selectedIndices.push(idx); SFX.click(); renderTiles(); }
       }
     });
+
+    applyInviteCodeFromUrl();
   </script>
 </body>
 </html>
