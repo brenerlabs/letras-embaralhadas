@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Letras Embaralhadas — Multiplayer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,9 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      touch-action: manipulation;
+      touch-action: pan-y;
+      overscroll-behavior-y: contain;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -97,7 +99,7 @@
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none;
       border-radius: 14px; padding: 12px 16px; font-family: inherit; font-weight: 800; font-size: 0.94rem;
-      cursor: pointer; transition: transform 0.08s ease; touch-action: manipulation;
+      cursor: pointer; transition: transform 0.08s ease; touch-action: manipulation; user-select: none; -webkit-user-select: none;
     }
     .btn:active { transform: translateY(2px); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -300,7 +302,7 @@
     <section id="view-home" class="card">
       <h2 class="hero-title">As mesmas letras.<br><span>Quem acerta primeiro leva mais!</span></h2>
       <p class="hero-sub">
-        1º lugar da rodada ganha bônus máximo, 2º ganha menos, 3º ainda menos — com convite por link, reações ao vivo, pacote customizado e placar pronto para WhatsApp.
+        1º lugar da rodada sempre pontua mais que o 2º, que pontua mais que o 3º — com convite por link, reações ao vivo, pacote customizado e placar pronto para WhatsApp.
       </p>
 
       <div class="sample-row" aria-hidden="true">
@@ -327,6 +329,7 @@
                 <option value="8" selected>8 rodadas</option>
                 <option value="10">10 rodadas</option>
                 <option value="15">15 rodadas</option>
+                <option value="20">20 rodadas</option>
               </select>
             </div>
             <div>
@@ -355,6 +358,10 @@
               <option value="Profissões">Profissões</option>
               <option value="Natureza">Natureza & Clima</option>
               <option value="História & Arte">História & Arte</option>
+              <option value="Música">Música</option>
+              <option value="Cinema & Séries">Cinema & Séries</option>
+              <option value="Corpo Humano">Corpo Humano</option>
+              <option value="Casa & Objetos">Casa & Objetos</option>
             </select>
           </div>
           <div id="custom-pack-wrap" class="hidden" style="margin-bottom:12px;">
@@ -431,7 +438,7 @@
 
           <div class="controls-row">
             <button id="btn-shuffle" class="btn btn-soft">🔀 Embaralhar</button>
-            <button id="btn-clear" class="btn btn-soft">⌫ Limpar</button>
+            <button id="btn-clear" class="btn btn-soft">⌫ Apagar</button>
             <button id="btn-hint" class="btn btn-soft">💡 Dica</button>
             <button id="btn-submit" class="btn btn-accent">Confirmar</button>
           </div>
@@ -521,6 +528,8 @@
       { word: "RECIFE", category: "Brasil", hint: "Capital pernambucana dos rios e pontes" },
       { word: "GRAMADO", category: "Brasil", hint: "Cidade serrana famosa no Sul" },
       { word: "IPANEMA", category: "Brasil", hint: "Praia icônica do Rio de Janeiro" },
+      { word: "NORONHA", category: "Brasil", hint: "Arquipélago paradisíaco de Pernambuco" },
+      { word: "SALVADOR", category: "Brasil", hint: "Primeira capital do Brasil" },
       { word: "DESPERTADOR", category: "Cotidiano", hint: "Toca cedo para acordar" },
       { word: "MOCHILA", category: "Cotidiano", hint: "Usada nas costas" },
       { word: "CHAVEIRO", category: "Cotidiano", hint: "Reúne todas as chaves" },
@@ -541,6 +550,8 @@
       { word: "TARTARUGA", category: "Animais", hint: "Carrega o casco nas costas" },
       { word: "ARARA", category: "Animais", hint: "Ave de plumagem vibrante" },
       { word: "POLVO", category: "Animais", hint: "Molusco marinho com oito braços" },
+      { word: "GIRAFA", category: "Animais", hint: "Animal terrestre mais alto" },
+      { word: "PINGUIM", category: "Animais", hint: "Ave que não voa mas nada muito bem" },
       { word: "BRIGADEIRO", category: "Comidas", hint: "Doce clássico de festa" },
       { word: "COXINHA", category: "Comidas", hint: "Salgado em forma de gota" },
       { word: "FEIJOADA", category: "Comidas", hint: "Prato tradicional de sábado" },
@@ -551,6 +562,8 @@
       { word: "CAPPUCCINO", category: "Comidas", hint: "Café cremoso com leite vaporizado" },
       { word: "EMPADA", category: "Comidas", hint: "Tortinha salgada assada" },
       { word: "ACAI", category: "Comidas", hint: "Tigela roxa típica do Norte" },
+      { word: "PASTEL", category: "Comidas", hint: "Frito e crocante, clássico de feira" },
+      { word: "MOQUECA", category: "Comidas", hint: "Ensopado de peixe típico da costa" },
       { word: "ALGORITMO", category: "Ciência & Tech", hint: "Sequência lógica de passos" },
       { word: "INTERNET", category: "Ciência & Tech", hint: "Rede mundial de dados" },
       { word: "GRAVIDADE", category: "Ciência & Tech", hint: "Força de atração" },
@@ -610,10 +623,45 @@
       { word: "SINFONIA", category: "História & Arte", hint: "Composição para orquestra" },
       { word: "AFRESCO", category: "História & Arte", hint: "Pintura mural em gesso úmido" },
       { word: "ACROPOLIS", category: "História & Arte", hint: "Conjunto histórico grego" },
-      { word: "LITOGRAFIA", category: "História & Arte", hint: "Técnica de gravura em pedra" }
+      { word: "LITOGRAFIA", category: "História & Arte", hint: "Técnica de gravura em pedra" },
+      { word: "VIOLAO", category: "Música", hint: "Instrumento de seis cordas" },
+      { word: "GUITARRA", category: "Música", hint: "Essencial no rock" },
+      { word: "BATERIA", category: "Música", hint: "Marca o ritmo da banda" },
+      { word: "MELODIA", category: "Música", hint: "Sequência de notas que gruda na mente" },
+      { word: "ORQUESTRA", category: "Música", hint: "Grande grupo de músicos" },
+      { word: "PARTITURA", category: "Música", hint: "Leitura escrita das notas" },
+      { word: "SANFONA", category: "Música", hint: "Clássico do forró nordestino" },
+      { word: "REFRAO", category: "Música", hint: "Parte mais repetida da canção" },
+      { word: "TECLADO", category: "Música", hint: "Teclas brancas e pretas" },
+      { word: "ACORDE", category: "Música", hint: "Conjunto de notas tocadas juntas" },
+      { word: "SUSPENSE", category: "Cinema & Séries", hint: "Gênero que prende a atenção" },
+      { word: "COMEDIA", category: "Cinema & Séries", hint: "Feito para dar boas risadas" },
+      { word: "EPISODIO", category: "Cinema & Séries", hint: "Cada capítulo de uma série" },
+      { word: "TEMPORADA", category: "Cinema & Séries", hint: "Conjunto de episódios" },
+      { word: "DIRETOR", category: "Cinema & Séries", hint: "Comanda as câmeras e o elenco" },
+      { word: "BILHETERIA", category: "Cinema & Séries", hint: "Onde se vendem ingressos" },
+      { word: "DOCUMENTARIO", category: "Cinema & Séries", hint: "Baseado em fatos reais" },
+      { word: "TRAILER", category: "Cinema & Séries", hint: "Prévia curta antes da estreia" },
+      { word: "CORACAO", category: "Corpo Humano", hint: "Bombeia o sangue pelo corpo" },
+      { word: "CEREBRO", category: "Corpo Humano", hint: "Central de comando do sistema nervoso" },
+      { word: "PULMAO", category: "Corpo Humano", hint: "Responsável pela respiração" },
+      { word: "COLUNA", category: "Corpo Humano", hint: "Sustenta as costas e a postura" },
+      { word: "JOELHO", category: "Corpo Humano", hint: "Articulação no meio da perna" },
+      { word: "ESTOMAGO", category: "Corpo Humano", hint: "Faz parte da digestão" },
+      { word: "RETINA", category: "Corpo Humano", hint: "Capta luz no fundo do olho" },
+      { word: "MUSCULO", category: "Corpo Humano", hint: "Gera movimento e força" },
+      { word: "GELADEIRA", category: "Casa & Objetos", hint: "Conserva alimentos frios" },
+      { word: "ALMOFADA", category: "Casa & Objetos", hint: "Deixa o sofá mais confortável" },
+      { word: "LIQUIDIFICADOR", category: "Casa & Objetos", hint: "Bate vitaminas e sucos" },
+      { word: "CORTINA", category: "Casa & Objetos", hint: "Bloqueia a luz na janela" },
+      { word: "TAPETE", category: "Casa & Objetos", hint: "Fica estendido no piso" },
+      { word: "PRATELEIRA", category: "Casa & Objetos", hint: "Apoia livros e enfeites" },
+      { word: "PANELA", category: "Casa & Objetos", hint: "Vai ao fogo para cozinhar" },
+      { word: "VASSOURA", category: "Casa & Objetos", hint: "Ajuda a varrer o chão" }
     ];
 
-    const RANK_BONUS = [120, 85, 55, 35, 25, 20, 15, 12, 10, 8];
+    // Pontuação estritamente decrescente por ordem de chegada
+    const RANK_SCORE = [100, 80, 65, 50, 40, 32, 26, 20, 15, 10];
     const ACTIVE_TTL_MS = 25000;
     const FORCE_NEXT_AFTER_MS = 5000;
 
@@ -656,6 +704,15 @@
       unsubPlayers: null,
       players: []
     };
+
+    // Bloqueia zoom por pinça e duplo toque rápido no iOS/Android
+    document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', (e) => {
+      const now = Date.now();
+      if (now - lastTouchEnd <= 300) e.preventDefault();
+      lastTouchEnd = now;
+    }, { passive: false });
 
     function bindFastPress(el, handler) {
       let touchHandled = false;
@@ -776,7 +833,7 @@
       for (const line of lines) {
         const [rawWord, ...hintParts] = line.split(':');
         const word = normalizeWord(rawWord);
-        if (word.length < 3 || word.length > 12) continue;
+        if (word.length < 3 || word.length > 14) continue;
         const hint = hintParts.join(':').trim() || 'Palavra do pacote customizado';
         parsed.push({ word, category: 'Custom', hint });
       }
@@ -799,7 +856,7 @@
       if (category === 'Custom') {
         const custom = parseCustomPack($('custom-words-input').value);
         if (!custom.length) {
-          showToast('Cole palavras de 3 a 12 letras.');
+          showToast('Cole palavras de 3 a 14 letras.');
           return null;
         }
         for (let i = custom.length - 1; i > 0; i--) {
@@ -1298,23 +1355,32 @@
       if (state.mode === 'online') {
         const roomRef = doc(db, 'rooms', state.roomCode);
         const playerRef = doc(db, 'rooms', state.roomCode, 'players', state.playerId);
-        let rank = 1, gained = 120, updatedSolvers = [];
+        let rank = 1, gained = 100, updatedSolvers = [];
 
         try {
           const result = await runTransaction(db, async (tx) => {
             const rSnap = await tx.get(roomRef);
             const pSnap = await tx.get(playerRef);
-            if (!rSnap.exists()) return { rank: 1, gained: 120, solvers: [] };
+            if (!rSnap.exists()) return { rank: 1, gained: 100, solvers: [] };
             const rData = rSnap.data();
             const solvers = Array.isArray(rData.roundSolvers) ? [...rData.roundSolvers] : [];
             if (solvers.some(s => s.id === state.playerId)) {
-              return { rank: solvers.findIndex(s => s.id === state.playerId) + 1, gained: 0, solvers };
+              const existingIdx = solvers.findIndex(s => s.id === state.playerId);
+              return { rank: existingIdx + 1, gained: 0, solvers };
             }
+
             const pos = solvers.length;
-            const rankBonus = RANK_BONUS[pos] ?? 8;
-            const timeBonus = Math.round(state.timeLeft * 2);
-            const hintPenalty = state.usedHint ? 20 : 0;
-            const pts = Math.max(25, rankBonus + timeBonus - hintPenalty);
+            const basePts = RANK_SCORE[pos] ?? 10;
+            const hintPenalty = state.usedHint ? 10 : 0;
+            let pts = Math.max(5, basePts - hintPenalty);
+
+            // Garante que nenhuma colocação posterior supere a anterior
+            if (pos > 0) {
+              const prevPts = Number(solvers[pos - 1].points) || basePts;
+              if (pts >= prevPts) {
+                pts = Math.max(5, prevPts - 5);
+              }
+            }
 
             solvers.push({ id: state.playerId, name: state.playerName, points: pts });
             tx.update(roomRef, { roundSolvers: solvers });
@@ -1348,7 +1414,7 @@
 
         evaluateRoundCompletion();
       } else {
-        const gained = Math.max(50, RANK_BONUS[0] + Math.round(state.timeLeft * 2) - (state.usedHint ? 20 : 0));
+        const gained = Math.max(50, RANK_SCORE[0] - (state.usedHint ? 10 : 0));
         state.soloScore += gained;
         renderLeaderboard();
         SFX.win(state.streak);
@@ -1517,11 +1583,14 @@
       syncTileBoard();
     });
 
+    // Agora apaga apenas a última letra inserida
     bindFastPress($('btn-clear'), () => {
       if (state.roundLocked) return;
-      state.selectedIndices = [];
-      SFX.remove();
-      syncTileBoard();
+      if (state.selectedIndices.length) {
+        state.selectedIndices.pop();
+        SFX.remove();
+        syncTileBoard();
+      }
     });
 
     bindFastPress($('btn-hint'), () => {
