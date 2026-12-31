@@ -6,7 +6,7 @@
   <title>Letras Embaralhadas — Multiplayer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #F5EFE4;
@@ -27,8 +27,8 @@
       --word-cols: 8;
       --tile-gap: 7px;
       --tile-size: clamp(24px, calc((100% - (var(--word-cols) - 1) * var(--tile-gap)) / var(--word-cols)), 52px);
-      --tile-h: calc(var(--tile-size) * 1.14);
-      --tile-font: clamp(0.85rem, calc(var(--tile-size) * 0.54), 1.5rem);
+      --tile-h: calc(var(--tile-size) * 1.45);
+      --tile-font: clamp(0.76rem, calc(var(--tile-size) * 0.44), 1.28rem);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -122,12 +122,13 @@
       background: linear-gradient(160deg, var(--wood-light), var(--wood));
       color: var(--wood-text);
       font-family: 'Fraunces', serif;
-      font-weight: 800;
+      font-weight: 600;
       font-size: var(--tile-font);
+      line-height: 1;
       display: grid;
       place-items: center;
       border: 1px solid rgba(194, 162, 101, 0.7);
-      box-shadow: 0 3px 0 var(--wood-dark), 0 6px 12px rgba(42, 30, 16, 0.12);
+      box-shadow: 0 4px 0 var(--wood-dark), 0 6px 12px rgba(42, 30, 16, 0.12);
       user-select: none;
       -webkit-user-select: none;
       cursor: pointer;
@@ -137,10 +138,10 @@
     .tile:active:not(.used):not(.mini):not(.slot) { transform: translateY(2px); box-shadow: 0 2px 0 var(--wood-dark); }
     .tile.used { opacity: 0.25; cursor: default; box-shadow: 0 2px 0 var(--wood-dark); }
     .tile.slot { background: rgba(234, 212, 166, 0.25); border: 2px dashed var(--wood-dark); box-shadow: none; color: transparent; cursor: default; }
-    .tile.filled { background: linear-gradient(160deg, #FBF0D9, var(--wood)); border: 1px solid var(--wood-dark); color: var(--wood-text); box-shadow: 0 3px 0 var(--wood-dark); cursor: pointer; }
-    .tile.correct { background: linear-gradient(160deg, #C95B49, var(--terracotta)); color: #FFFBF4; border-color: var(--terracotta-dark); box-shadow: 0 3px 0 var(--terracotta-dark); animation: waveWin 0.45s ease both; }
-    .tile.wrong { background: #D98A80; color: #FFFBF4; border-color: #A85348; box-shadow: 0 3px 0 #A85348; animation: shake 0.3s ease; }
-    .tile.mini { width: 32px; height: 36px; flex: 0 0 32px; font-size: 1rem; border-radius: 8px; box-shadow: 0 3px 0 var(--wood-dark); cursor: default; }
+    .tile.filled { background: linear-gradient(160deg, #FBF0D9, var(--wood)); border: 1px solid var(--wood-dark); color: var(--wood-text); box-shadow: 0 4px 0 var(--wood-dark); cursor: pointer; }
+    .tile.correct { background: linear-gradient(160deg, #C95B49, var(--terracotta)); color: #FFFBF4; border-color: var(--terracotta-dark); box-shadow: 0 4px 0 var(--terracotta-dark); animation: waveWin 0.45s ease both; }
+    .tile.wrong { background: #D98A80; color: #FFFBF4; border-color: #A85348; box-shadow: 0 4px 0 #A85348; animation: shake 0.3s ease; }
+    .tile.mini { width: 32px; height: 38px; flex: 0 0 32px; font-size: 0.92rem; font-weight: 600; border-radius: 8px; box-shadow: 0 3px 0 var(--wood-dark); cursor: default; }
     .tile.mini.terra { background: linear-gradient(160deg, #C95B49, var(--terracotta)); color: #FFFBF4; border-color: var(--terracotta-dark); box-shadow: 0 3px 0 var(--terracotta-dark); }
 
     @keyframes waveWin {
@@ -156,6 +157,8 @@
       .card { padding: 12px; border-radius: 18px; }
       :root {
         --tile-gap: clamp(2px, calc(36px / var(--word-cols)), 5px);
+        --tile-h: calc(var(--tile-size) * 1.55);
+        --tile-font: clamp(0.72rem, calc(var(--tile-size) * 0.42), 1.15rem);
       }
     }
 
@@ -196,7 +199,7 @@
       flex-wrap: nowrap;
       justify-content: center;
       gap: var(--tile-gap);
-      min-height: calc(var(--tile-h) + 6px);
+      min-height: calc(var(--tile-h) + 8px);
       margin-bottom: 12px;
       width: 100%;
       max-width: 100%;
@@ -303,7 +306,7 @@
     <section id="view-home" class="card">
       <h2 class="hero-title">As mesmas letras.<br><span>Quem acerta primeiro leva mais!</span></h2>
       <p class="hero-sub">
-        Convite por link, reações ao vivo, pacote customizado e placar pronto para WhatsApp.
+        1º lugar da rodada sempre pontua mais que o 2º, que pontua mais que o 3º — com convite por link, reações ao vivo, pacote customizado e placar pronto para WhatsApp.
       </p>
 
       <div class="sample-row" aria-hidden="true">
@@ -1435,7 +1438,7 @@
       const current = state.words[state.roundIndex];
       SFX.wrong();
       $('feedback-banner').className = 'feedback-banner fail';
-      $('feedback-banner').textContent = `⏱ Tempo esgotado! Era "${current.word}".`;
+      $('feedback-banner').textContent = `⏱ Tempo esgotado! A palavra era "${current.word}".`;
       $('btn-submit').disabled = true;
       $('btn-hint').disabled = true;
       evaluateRoundCompletion();
