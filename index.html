@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Letras Embaralhadas — Multiplayer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,16 +24,16 @@
       --muted: #6C655B;
       --border: #E2D5BE;
       --shadow: 0 12px 30px rgba(27, 36, 82, 0.08);
-      --tile-size: 52px;
-      --tile-h: 58px;
-      --tile-font: 1.5rem;
-      --tile-gap: 8px;
+      --word-cols: 8;
+      --tile-gap: 7px;
+      --tile-size: clamp(24px, calc((100% - (var(--word-cols) - 1) * var(--tile-gap)) / var(--word-cols)), 52px);
+      --tile-h: calc(var(--tile-size) * 1.14);
+      --tile-font: clamp(0.85rem, calc(var(--tile-size) * 0.54), 1.5rem);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      touch-action: pan-y;
       overscroll-behavior-y: contain;
       -webkit-text-size-adjust: 100%;
     }
@@ -50,7 +50,7 @@
       flex-direction: column;
       align-items: center;
       padding: 12px;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
@@ -78,7 +78,7 @@
     }
     .icon-btn:active { transform: translateY(2px); box-shadow: none; }
 
-    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; padding: 18px; box-shadow: var(--shadow); }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; padding: 18px; box-shadow: var(--shadow); min-width: 0; }
     .hidden { display: none !important; }
 
     .hero-title { font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.08; color: var(--navy); margin-bottom: 10px; }
@@ -117,7 +117,8 @@
     .tile {
       width: var(--tile-size);
       height: var(--tile-h);
-      border-radius: 11px;
+      flex: 0 0 var(--tile-size);
+      border-radius: clamp(7px, calc(var(--tile-size) * 0.22), 11px);
       background: linear-gradient(160deg, var(--wood-light), var(--wood));
       color: var(--wood-text);
       font-family: 'Fraunces', serif;
@@ -126,7 +127,7 @@
       display: grid;
       place-items: center;
       border: 1px solid rgba(194, 162, 101, 0.7);
-      box-shadow: 0 4px 0 var(--wood-dark), 0 6px 12px rgba(42, 30, 16, 0.12);
+      box-shadow: 0 3px 0 var(--wood-dark), 0 6px 12px rgba(42, 30, 16, 0.12);
       user-select: none;
       -webkit-user-select: none;
       cursor: pointer;
@@ -136,15 +137,15 @@
     .tile:active:not(.used):not(.mini):not(.slot) { transform: translateY(2px); box-shadow: 0 2px 0 var(--wood-dark); }
     .tile.used { opacity: 0.25; cursor: default; box-shadow: 0 2px 0 var(--wood-dark); }
     .tile.slot { background: rgba(234, 212, 166, 0.25); border: 2px dashed var(--wood-dark); box-shadow: none; color: transparent; cursor: default; }
-    .tile.filled { background: linear-gradient(160deg, #FBF0D9, var(--wood)); border: 1px solid var(--wood-dark); color: var(--wood-text); box-shadow: 0 4px 0 var(--wood-dark); cursor: pointer; }
-    .tile.correct { background: linear-gradient(160deg, #C95B49, var(--terracotta)); color: #FFFBF4; border-color: var(--terracotta-dark); box-shadow: 0 4px 0 var(--terracotta-dark); animation: waveWin 0.45s ease both; }
-    .tile.wrong { background: #D98A80; color: #FFFBF4; border-color: #A85348; box-shadow: 0 4px 0 #A85348; animation: shake 0.3s ease; }
-    .tile.mini { width: 32px; height: 36px; font-size: 1rem; border-radius: 8px; box-shadow: 0 3px 0 var(--wood-dark); cursor: default; }
+    .tile.filled { background: linear-gradient(160deg, #FBF0D9, var(--wood)); border: 1px solid var(--wood-dark); color: var(--wood-text); box-shadow: 0 3px 0 var(--wood-dark); cursor: pointer; }
+    .tile.correct { background: linear-gradient(160deg, #C95B49, var(--terracotta)); color: #FFFBF4; border-color: var(--terracotta-dark); box-shadow: 0 3px 0 var(--terracotta-dark); animation: waveWin 0.45s ease both; }
+    .tile.wrong { background: #D98A80; color: #FFFBF4; border-color: #A85348; box-shadow: 0 3px 0 #A85348; animation: shake 0.3s ease; }
+    .tile.mini { width: 32px; height: 36px; flex: 0 0 32px; font-size: 1rem; border-radius: 8px; box-shadow: 0 3px 0 var(--wood-dark); cursor: default; }
     .tile.mini.terra { background: linear-gradient(160deg, #C95B49, var(--terracotta)); color: #FFFBF4; border-color: var(--terracotta-dark); box-shadow: 0 3px 0 var(--terracotta-dark); }
 
     @keyframes waveWin {
       0% { transform: scale(1) translateY(0); }
-      40% { transform: scale(1.14) translateY(-8px) rotate(-3deg); }
+      40% { transform: scale(1.12) translateY(-6px) rotate(-2deg); }
       100% { transform: scale(1) translateY(0) rotate(0); }
     }
     @keyframes shake {
@@ -152,12 +153,9 @@
     }
 
     @media (max-width: 600px) {
-      .card { padding: 14px; border-radius: 18px; }
+      .card { padding: 12px; border-radius: 18px; }
       :root {
-        --tile-size: clamp(30px, calc((100vw - 68px) / var(--word-cols, 8)), 48px);
-        --tile-h: calc(var(--tile-size) * 1.15);
-        --tile-font: clamp(1rem, calc(var(--tile-size) * 0.56), 1.4rem);
-        --tile-gap: 5px;
+        --tile-gap: clamp(2px, calc(36px / var(--word-cols)), 5px);
       }
     }
 
@@ -191,7 +189,7 @@
     .race-strip { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; font-size: 0.76rem; font-weight: 700; color: var(--muted); }
     .race-chip { background: #F4ECE0; border: 1px solid var(--border); color: var(--navy); padding: 4px 9px; border-radius: 999px; }
 
-    .hint-box { text-align: center; font-size: 0.9rem; color: var(--muted); margin-bottom: 12px; min-height: 22px; font-weight: 600; }
+    .hint-box { text-align: center; font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; min-height: 24px; font-weight: 600; line-height: 1.35; }
 
     .tiles-row {
       display: flex;
@@ -199,8 +197,11 @@
       justify-content: center;
       gap: var(--tile-gap);
       min-height: calc(var(--tile-h) + 6px);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      padding: 2px 0 6px;
     }
 
     .controls-row {
@@ -259,15 +260,15 @@
     .lb-score { color: var(--terracotta); font-weight: 800; }
 
     .float-pop {
-      position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); pointer-events: none; z-index: 1000;
-      font-family: 'Fraunces', serif; font-weight: 800; font-size: 2rem; color: var(--terracotta);
+      position: fixed; left: 50%; top: 28%; transform: translate(-50%, -50%); pointer-events: none; z-index: 1000;
+      font-family: 'Fraunces', serif; font-weight: 800; font-size: clamp(1.35rem, 5vw, 2rem); color: var(--terracotta);
       text-shadow: 0 3px 0 #FFFBF4, 0 8px 20px rgba(27, 36, 82, 0.25); animation: floatUp 1.3s cubic-bezier(.16,.84,.3,1) forwards;
       text-align: center; white-space: nowrap;
     }
     @keyframes floatUp {
-      0% { opacity: 0; transform: translate(-50%, -10%) scale(0.7); }
-      20% { opacity: 1; transform: translate(-50%, -55%) scale(1.12); }
-      100% { opacity: 0; transform: translate(-50%, -175%) scale(1); }
+      0% { opacity: 0; transform: translate(-50%, -10%) scale(0.75); }
+      20% { opacity: 1; transform: translate(-50%, -45%) scale(1.08); }
+      100% { opacity: 0; transform: translate(-50%, -125%) scale(1); }
     }
 
     .podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: end; margin: 20px 0; }
@@ -290,7 +291,7 @@
         <div class="brand-tile">R</div>
         <div>
           <h1>Letras <span>Embaralhadas</span></h1>
-          <small>Corrida multiplayer • Mobile & Desktop - De: Brener, Gabriele, Carla e Victor 😊</small>
+          <small>Corrida multiplayer • Mobile & Desktop</small>
         </div>
       </div>
       <div class="header-actions">
@@ -302,7 +303,7 @@
     <section id="view-home" class="card">
       <h2 class="hero-title">As mesmas letras.<br><span>Quem acerta primeiro leva mais!</span></h2>
       <p class="hero-sub">
-        1º lugar da rodada sempre pontua mais que o 2º, que pontua mais que o 3º — com convite por link, reações ao vivo, pacote customizado e placar pronto para WhatsApp.
+        Convite por link, reações ao vivo, pacote customizado e placar pronto para WhatsApp.
       </p>
 
       <div class="sample-row" aria-hidden="true">
@@ -703,14 +704,6 @@
       unsubPlayers: null,
       players: []
     };
-
-    document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
-    let lastTouchEnd = 0;
-    document.addEventListener('touchend', (e) => {
-      const now = Date.now();
-      if (now - lastTouchEnd <= 300) e.preventDefault();
-      lastTouchEnd = now;
-    }, { passive: false });
 
     function bindFastPress(el, handler) {
       let touchHandled = false;
