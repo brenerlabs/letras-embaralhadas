@@ -24,11 +24,10 @@
       --muted: #6C655B;
       --border: #E2D5BE;
       --shadow: 0 12px 30px rgba(27, 36, 82, 0.08);
-      --word-cols: 8;
+      --tile-w: 52px;
+      --tile-h: 68px;
       --tile-gap: 7px;
-      --tile-size: clamp(24px, calc((100% - (var(--word-cols) - 1) * var(--tile-gap)) / var(--word-cols)), 52px);
-      --tile-h: calc(var(--tile-size) * 1.48);
-      --tile-font: clamp(0.74rem, calc(var(--tile-size) * 0.42), 1.15rem);
+      --tile-font: 1.25rem;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -62,7 +61,7 @@
       width: 40px; height: 40px; border-radius: 10px;
       background: linear-gradient(145deg, var(--terracotta), #C95B49); color: #FFFBF4;
       font-family: 'Fraunces', serif; font-weight: 800; font-size: 22px;
-      display: grid; place-items: center;
+      display: flex; align-items: center; justify-content: center;
       box-shadow: 0 4px 0 var(--terracotta-dark), 0 8px 16px rgba(184, 74, 57, 0.25);
       transform: rotate(-4deg);
     }
@@ -115,19 +114,21 @@
     .dot.offline { background: var(--terracotta); }
 
     .tile {
-      width: var(--tile-size);
+      width: var(--tile-w);
       height: var(--tile-h);
-      flex: 0 0 var(--tile-size);
-      border-radius: clamp(7px, calc(var(--tile-size) * 0.24), 12px);
+      min-height: var(--tile-h);
+      flex: 0 0 var(--tile-w);
+      border-radius: 12px;
       background: linear-gradient(160deg, var(--wood-light), var(--wood));
       color: var(--wood-text);
       font-family: 'Fraunces', serif;
       font-weight: 600;
       font-size: var(--tile-font);
       line-height: 1;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(194, 162, 101, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(194, 162, 101, 0.75);
       box-shadow: 0 4px 0 var(--wood-dark), 0 6px 12px rgba(42, 30, 16, 0.12);
       user-select: none;
       -webkit-user-select: none;
@@ -136,49 +137,42 @@
       transition: transform 0.06s ease;
     }
     .tile:active:not(.used):not(.mini):not(.slot) { transform: translateY(2px); box-shadow: 0 2px 0 var(--wood-dark); }
-    .tile.used { opacity: 0.25; cursor: default; box-shadow: 0 2px 0 var(--wood-dark); }
-    .tile.slot { background: rgba(234, 212, 166, 0.25); border: 2px dashed var(--wood-dark); box-shadow: none; color: transparent; cursor: default; }
+    .tile.used { opacity: 0.28; cursor: default; box-shadow: 0 2px 0 var(--wood-dark); }
+    .tile.slot { background: rgba(234, 212, 166, 0.28); border: 2px dashed var(--wood-dark); box-shadow: none; color: transparent; cursor: default; }
     .tile.filled { background: linear-gradient(160deg, #FBF0D9, var(--wood)); border: 1px solid var(--wood-dark); color: var(--wood-text); box-shadow: 0 4px 0 var(--wood-dark); cursor: pointer; }
     .tile.correct { background: linear-gradient(160deg, #C95B49, var(--terracotta)); color: #FFFBF4; border-color: var(--terracotta-dark); box-shadow: 0 4px 0 var(--terracotta-dark); animation: waveWin 0.45s ease both; }
     .tile.wrong { background: #D98A80; color: #FFFBF4; border-color: #A85348; box-shadow: 0 4px 0 #A85348; animation: shake 0.3s ease; }
 
-    /* Mantém o formato alto idêntico ao exemplo PASTORES / RESPOSTA */
     .tile.mini {
-      width: 34px;
-      height: 50px;
-      flex: 0 0 34px;
-      font-size: 0.96rem;
+      width: 36px;
+      height: 56px;
+      min-height: 56px;
+      flex: 0 0 36px;
+      font-size: 1rem;
       font-weight: 600;
-      border-radius: 9px;
+      border-radius: 10px;
       box-shadow: 0 3px 0 var(--wood-dark);
       cursor: default;
     }
     .tile.mini.terra { background: linear-gradient(160deg, #C95B49, var(--terracotta)); color: #FFFBF4; border-color: var(--terracotta-dark); box-shadow: 0 3px 0 var(--terracotta-dark); }
 
-    /* Força altura alta nas peças do tabuleiro em todos os navegadores */
-    #answer-slots .tile,
-    #letter-pool .tile {
-      height: var(--tile-h) !important;
-      min-height: var(--tile-h) !important;
-      max-height: var(--tile-h) !important;
+    @media (max-width: 640px) {
+      .card { padding: 12px; border-radius: 18px; }
+      :root {
+        --tile-w: 46px;
+        --tile-h: 62px;
+        --tile-gap: 6px;
+        --tile-font: 1.15rem;
+      }
     }
 
     @keyframes waveWin {
       0% { transform: scale(1) translateY(0); }
-      40% { transform: scale(1.12) translateY(-6px) rotate(-2deg); }
+      40% { transform: scale(1.1) translateY(-6px) rotate(-2deg); }
       100% { transform: scale(1) translateY(0) rotate(0); }
     }
     @keyframes shake {
       0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); }
-    }
-
-    @media (max-width: 600px) {
-      .card { padding: 12px; border-radius: 18px; }
-      :root {
-        --tile-gap: clamp(3px, calc(32px / var(--word-cols)), 6px);
-        --tile-h: calc(var(--tile-size) * 1.56);
-        --tile-font: clamp(0.72rem, calc(var(--tile-size) * 0.40), 1.08rem);
-      }
     }
 
     .room-code-box {
@@ -211,19 +205,25 @@
     .race-strip { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; font-size: 0.76rem; font-weight: 700; color: var(--muted); }
     .race-chip { background: #F4ECE0; border: 1px solid var(--border); color: var(--navy); padding: 4px 9px; border-radius: 999px; }
 
-    .hint-box { text-align: center; font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; min-height: 24px; font-weight: 600; line-height: 1.35; }
+    .hint-box { text-align: center; font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; min-height: 24px; font-weight: 600; line-height: 1.35; }
+
+    .tiles-board {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      width: 100%;
+    }
 
     .tiles-row {
       display: flex;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: var(--tile-gap);
-      margin-bottom: 12px;
       width: 100%;
-      max-width: 100%;
-      overflow: visible;
-      padding: 4px 0 8px;
+      padding: 2px 0 6px;
     }
 
     .controls-row {
@@ -325,7 +325,7 @@
     <section id="view-home" class="card">
       <h2 class="hero-title">As mesmas letras.<br><span>Quem acerta primeiro leva mais!</span></h2>
       <p class="hero-sub">
-        Convite por link, reações ao vivo, pacote customizado e placar pronto para WhatsApp.
+        1º lugar da rodada sempre pontua mais que o 2º, que pontua mais que o 3º — com convite por link, reações ao vivo, pacote customizado e placar pronto para WhatsApp.
       </p>
 
       <div class="sample-row" aria-hidden="true">
@@ -338,7 +338,7 @@
 
       <div style="margin-bottom:18px;">
         <label for="player-name">Seu nome no jogo</label>
-        <input id="player-name" type="text" maxlength="18" placeholder="Ex.: Brener, Gabi, Gabriel, Carla..." />
+        <input id="player-name" type="text" maxlength="18" placeholder="Ex.: Brener, Ana, Lucas..." />
       </div>
 
       <div class="grid-2">
@@ -456,8 +456,10 @@
           <div id="race-strip" class="race-strip"></div>
           <div id="hint-text" class="hint-box"></div>
 
-          <div id="answer-slots" class="tiles-row"></div>
-          <div id="letter-pool" class="tiles-row"></div>
+          <div class="tiles-board">
+            <div id="answer-slots" class="tiles-row"></div>
+            <div id="letter-pool" class="tiles-row"></div>
+          </div>
 
           <div class="controls-row">
             <button id="btn-shuffle" class="btn btn-soft">🔀 Embaralhar</button>
@@ -826,29 +828,11 @@
 
     function showView(name) {
       ['view-home', 'view-lobby', 'view-game', 'view-podium'].forEach(v => $(v).classList.toggle('hidden', v !== name));
-      if (name === 'view-game') requestAnimationFrame(syncTilePixelSizes);
     }
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
-
-    function syncTilePixelSizes() {
-      const slotsEl = $('answer-slots');
-      if (!slotsEl || !slotsEl.children.length) return;
-      const firstTile = slotsEl.children[0];
-      const w = firstTile.getBoundingClientRect().width;
-      if (!w) return;
-      const ratio = window.innerWidth <= 600 ? 1.56 : 1.48;
-      const h = Math.round(w * ratio);
-      document.querySelectorAll('#answer-slots .tile, #letter-pool .tile').forEach(t => {
-        t.style.height = `${h}px`;
-        t.style.minHeight = `${h}px`;
-        t.style.maxHeight = `${h}px`;
-      });
-    }
-
-    window.addEventListener('resize', () => requestAnimationFrame(syncTilePixelSizes));
 
     function normalizeWord(raw) {
       return String(raw || '')
@@ -1252,8 +1236,6 @@
       state.advancing = false;
       if (state.mode === 'solo') state.roundStartedAtMs = Date.now();
 
-      document.documentElement.style.setProperty('--word-cols', String(current.word.length));
-
       $('game-round-badge').textContent = `Rodada ${state.roundIndex + 1}/${state.words.length}`;
       $('game-cat-badge').textContent = current.category;
       $('hint-text').textContent = 'Toque nas letras ou use o teclado — acerta automático!';
@@ -1268,7 +1250,6 @@
       renderRaceStrip();
       buildTileBoard();
       syncTileBoard();
-      requestAnimationFrame(syncTilePixelSizes);
       startSyncedTimer();
     }
 
@@ -1334,7 +1315,6 @@
         const used = state.selectedIndices.includes(idx);
         poolEls[idx].className = `tile ${used ? 'used' : ''}`;
       }
-      requestAnimationFrame(syncTilePixelSizes);
     }
 
     function checkAutoSubmit() {
