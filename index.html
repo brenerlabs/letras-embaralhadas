@@ -290,7 +290,7 @@
         <div class="brand-tile">R</div>
         <div>
           <h1>Letras <span>Embaralhadas</span></h1>
-          <small>Corrida multiplayer • Mobile & Desktop</small>
+          <small>Corrida multiplayer • Mobile & Desktop - De: Brener, Gabriele, Carla e Victor 😊</small>
         </div>
       </div>
       <div class="header-actions">
@@ -396,7 +396,7 @@
           <div id="lobby-code" class="room-code">----</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="btn-copy-link" class="btn btn-primary">🔗 Copiar Link</button>
+          <button id="btn-share-room" class="btn btn-whatsapp">📲 Compartilhar Sala</button>
           <button id="btn-copy-code" class="btn btn-soft">Copiar Código</button>
           <button id="btn-leave-lobby" class="icon-btn">Sair</button>
         </div>
@@ -660,7 +660,6 @@
       { word: "VASSOURA", category: "Casa & Objetos", hint: "Ajuda a varrer o chão" }
     ];
 
-    // Pontuação estritamente decrescente por ordem de chegada
     const RANK_SCORE = [100, 80, 65, 50, 40, 32, 26, 20, 15, 10];
     const ACTIVE_TTL_MS = 25000;
     const FORCE_NEXT_AFTER_MS = 5000;
@@ -705,7 +704,6 @@
       players: []
     };
 
-    // Bloqueia zoom por pinça e duplo toque rápido no iOS/Android
     document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
     let lastTouchEnd = 0;
     document.addEventListener('touchend', (e) => {
@@ -885,6 +883,17 @@
 
     function getInviteLink(code) {
       return `${getBaseGameUrl()}?sala=${encodeURIComponent(code)}`;
+    }
+
+    function buildInviteWhatsAppMessage(code) {
+      const link = getInviteLink(code);
+      return [
+        `🔤 *Letras Embaralhadas — Convite de Sala*`,
+        `Código: *${code}*`,
+        `Categoria: ${state.category} • ${state.rounds} rodadas • ${state.timerSeconds}s`,
+        ``,
+        `Entre direto pelo link: ${link}`
+      ].join('\n');
     }
 
     function applyInviteCodeFromUrl() {
@@ -1374,7 +1383,6 @@
             const hintPenalty = state.usedHint ? 10 : 0;
             let pts = Math.max(5, basePts - hintPenalty);
 
-            // Garante que nenhuma colocação posterior supere a anterior
             if (pos > 0) {
               const prevPts = Number(solvers[pos - 1].points) || basePts;
               if (pts >= prevPts) {
@@ -1532,10 +1540,11 @@
     $('btn-join-room').onclick = joinOnlineRoom;
     $('btn-solo').onclick = startSoloGame;
 
-    $('btn-copy-link').onclick = async () => {
-      const link = getInviteLink(state.roomCode || '');
-      try { await navigator.clipboard.writeText(link); showToast('Link de convite copiado!'); }
-      catch { showToast(link); }
+    $('btn-share-room').onclick = async () => {
+      const code = state.roomCode || '';
+      const text = buildInviteWhatsAppMessage(code);
+      try { await navigator.clipboard.writeText(getInviteLink(code)); } catch {}
+      window.location.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
     };
 
     $('btn-copy-code').onclick = async () => {
@@ -1583,7 +1592,6 @@
       syncTileBoard();
     });
 
-    // Agora apaga apenas a última letra inserida
     bindFastPress($('btn-clear'), () => {
       if (state.roundLocked) return;
       if (state.selectedIndices.length) {
