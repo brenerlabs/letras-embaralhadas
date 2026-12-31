@@ -27,8 +27,8 @@
       --word-cols: 8;
       --tile-gap: 7px;
       --tile-size: clamp(24px, calc((100% - (var(--word-cols) - 1) * var(--tile-gap)) / var(--word-cols)), 52px);
-      --tile-h: calc(var(--tile-size) * 1.45);
-      --tile-font: clamp(0.76rem, calc(var(--tile-size) * 0.44), 1.28rem);
+      --tile-h: calc(var(--tile-size) * 1.48);
+      --tile-font: clamp(0.74rem, calc(var(--tile-size) * 0.42), 1.15rem);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -118,7 +118,7 @@
       width: var(--tile-size);
       height: var(--tile-h);
       flex: 0 0 var(--tile-size);
-      border-radius: clamp(7px, calc(var(--tile-size) * 0.22), 11px);
+      border-radius: clamp(7px, calc(var(--tile-size) * 0.24), 12px);
       background: linear-gradient(160deg, var(--wood-light), var(--wood));
       color: var(--wood-text);
       font-family: 'Fraunces', serif;
@@ -141,8 +141,27 @@
     .tile.filled { background: linear-gradient(160deg, #FBF0D9, var(--wood)); border: 1px solid var(--wood-dark); color: var(--wood-text); box-shadow: 0 4px 0 var(--wood-dark); cursor: pointer; }
     .tile.correct { background: linear-gradient(160deg, #C95B49, var(--terracotta)); color: #FFFBF4; border-color: var(--terracotta-dark); box-shadow: 0 4px 0 var(--terracotta-dark); animation: waveWin 0.45s ease both; }
     .tile.wrong { background: #D98A80; color: #FFFBF4; border-color: #A85348; box-shadow: 0 4px 0 #A85348; animation: shake 0.3s ease; }
-    .tile.mini { width: 32px; height: 38px; flex: 0 0 32px; font-size: 0.92rem; font-weight: 600; border-radius: 8px; box-shadow: 0 3px 0 var(--wood-dark); cursor: default; }
+
+    /* Mantém o formato alto idêntico ao exemplo PASTORES / RESPOSTA */
+    .tile.mini {
+      width: 34px;
+      height: 50px;
+      flex: 0 0 34px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      border-radius: 9px;
+      box-shadow: 0 3px 0 var(--wood-dark);
+      cursor: default;
+    }
     .tile.mini.terra { background: linear-gradient(160deg, #C95B49, var(--terracotta)); color: #FFFBF4; border-color: var(--terracotta-dark); box-shadow: 0 3px 0 var(--terracotta-dark); }
+
+    /* Força altura alta nas peças do tabuleiro em todos os navegadores */
+    #answer-slots .tile,
+    #letter-pool .tile {
+      height: var(--tile-h) !important;
+      min-height: var(--tile-h) !important;
+      max-height: var(--tile-h) !important;
+    }
 
     @keyframes waveWin {
       0% { transform: scale(1) translateY(0); }
@@ -156,9 +175,9 @@
     @media (max-width: 600px) {
       .card { padding: 12px; border-radius: 18px; }
       :root {
-        --tile-gap: clamp(2px, calc(36px / var(--word-cols)), 5px);
-        --tile-h: calc(var(--tile-size) * 1.55);
-        --tile-font: clamp(0.72rem, calc(var(--tile-size) * 0.42), 1.15rem);
+        --tile-gap: clamp(3px, calc(32px / var(--word-cols)), 6px);
+        --tile-h: calc(var(--tile-size) * 1.56);
+        --tile-font: clamp(0.72rem, calc(var(--tile-size) * 0.40), 1.08rem);
       }
     }
 
@@ -197,14 +216,14 @@
     .tiles-row {
       display: flex;
       flex-wrap: nowrap;
+      align-items: center;
       justify-content: center;
       gap: var(--tile-gap);
-      min-height: calc(var(--tile-h) + 8px);
       margin-bottom: 12px;
       width: 100%;
       max-width: 100%;
-      overflow: hidden;
-      padding: 2px 0 6px;
+      overflow: visible;
+      padding: 4px 0 8px;
     }
 
     .controls-row {
@@ -306,7 +325,7 @@
     <section id="view-home" class="card">
       <h2 class="hero-title">As mesmas letras.<br><span>Quem acerta primeiro leva mais!</span></h2>
       <p class="hero-sub">
-        1º lugar da rodada sempre pontua mais que o 2º, que pontua mais que o 3º — com convite por link, reações ao vivo, pacote customizado e placar pronto para WhatsApp.
+        Convite por link, reações ao vivo, pacote customizado e placar pronto para WhatsApp.
       </p>
 
       <div class="sample-row" aria-hidden="true">
@@ -319,7 +338,7 @@
 
       <div style="margin-bottom:18px;">
         <label for="player-name">Seu nome no jogo</label>
-        <input id="player-name" type="text" maxlength="18" placeholder="Ex.: Brener, Ana, Lucas..." />
+        <input id="player-name" type="text" maxlength="18" placeholder="Ex.: Brener, Gabi, Gabriel, Carla..." />
       </div>
 
       <div class="grid-2">
@@ -807,11 +826,29 @@
 
     function showView(name) {
       ['view-home', 'view-lobby', 'view-game', 'view-podium'].forEach(v => $(v).classList.toggle('hidden', v !== name));
+      if (name === 'view-game') requestAnimationFrame(syncTilePixelSizes);
     }
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
+
+    function syncTilePixelSizes() {
+      const slotsEl = $('answer-slots');
+      if (!slotsEl || !slotsEl.children.length) return;
+      const firstTile = slotsEl.children[0];
+      const w = firstTile.getBoundingClientRect().width;
+      if (!w) return;
+      const ratio = window.innerWidth <= 600 ? 1.56 : 1.48;
+      const h = Math.round(w * ratio);
+      document.querySelectorAll('#answer-slots .tile, #letter-pool .tile').forEach(t => {
+        t.style.height = `${h}px`;
+        t.style.minHeight = `${h}px`;
+        t.style.maxHeight = `${h}px`;
+      });
+    }
+
+    window.addEventListener('resize', () => requestAnimationFrame(syncTilePixelSizes));
 
     function normalizeWord(raw) {
       return String(raw || '')
@@ -1231,6 +1268,7 @@
       renderRaceStrip();
       buildTileBoard();
       syncTileBoard();
+      requestAnimationFrame(syncTilePixelSizes);
       startSyncedTimer();
     }
 
@@ -1296,6 +1334,7 @@
         const used = state.selectedIndices.includes(idx);
         poolEls[idx].className = `tile ${used ? 'used' : ''}`;
       }
+      requestAnimationFrame(syncTilePixelSizes);
     }
 
     function checkAutoSubmit() {
